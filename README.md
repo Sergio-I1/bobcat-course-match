@@ -17,6 +17,8 @@ Texas State students get Coursera Career Academy for free, but many don't know i
 
 ## Notes
 
+- Nine looks (Varsity is the default). Visitors can switch in the footer, and the choice is remembered in their browser. To change the default, edit the two `"varsity"` words in the small script at the top of `index.html`.
+- Icons are small drawings in the code (no emoji), so they look the same on every phone.
 - The whole site is one file: `index.html`. The course list is in one block near the top of the code, so it's easy to edit.
 - Optional anonymous visit counter (GoatCounter): set `GOATCOUNTER_CODE` in `index.html`. It doesn't use cookies or store IP addresses.
 - Course hours are rough estimates. Check each course page.

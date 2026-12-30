@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff6e3">
+<meta name="theme-color" content="#f7f2e6">
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("bcm-theme")||"varsity"}catch(e){document.documentElement.dataset.theme="varsity"}</script>
 <title>Bobcat Course Match</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Barlow+Condensed:wght@700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Barlow:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Serif+4:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --maroon:#6b1a1f; --maroon-2:#8a2a30; --gold:#e8b44c; --gold-soft:#fdf1d6; --pink:#fbe3e1;
@@ -17,7 +23,7 @@
   html,body{height:100%}
   body{margin:0;font-family:Nunito,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.5;
     background:var(--bg);overflow-x:hidden}
-  h1,h2,h3,.brand,.q-text,.big{font-family:"Baloo 2",Nunito,sans-serif}
+  h1,h2,h3,.brand,.q-text,.big{font-family:var(--f-head),Nunito,sans-serif}
 
   /* soft floating blobs in the background */
   .blob{position:fixed;border-radius:50%;filter:blur(50px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
@@ -133,7 +139,7 @@
   .login{margin-top:12px}
   .login a.btn{font-size:15px;padding:10px 20px}
   .seen{background:#dff3e7!important;color:#1f6a45!important}
-  .sec-sub{font-family:"Baloo 2",sans-serif;font-size:24px;color:var(--maroon);margin:0 0 4px}
+  .sec-sub{font-family:var(--f-head),sans-serif;font-size:24px;color:var(--maroon);margin:0 0 4px}
   /* ---------- top nav ---------- */
   .nav{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px}
   .navb{border:0;background:transparent;border-radius:99px;padding:8px 18px;font-weight:800;color:var(--muted);transition:background .2s,color .2s}
@@ -146,7 +152,7 @@
   .certbar{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#fff3d0,#fbe3e1);border:2px dashed var(--gold);
     border-radius:26px;padding:20px 26px;animation:rise .5s both}
   .certbar .seal{font-size:54px;animation:bob 3s ease-in-out infinite;flex:none}
-  .certbar b.t{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--maroon);display:block;line-height:1.2}
+  .certbar b.t{font-family:var(--f-head),sans-serif;font-size:22px;color:var(--maroon);display:block;line-height:1.2}
   .certbar .chips2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 
   .vchart{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding-top:30px;margin-top:10px}
@@ -157,7 +163,7 @@
   .vtrack i{position:absolute;left:0;right:0;bottom:0;height:0;border-radius:14px 14px 18px 18px;background:var(--gold);
     transition:height 1.2s cubic-bezier(.2,.9,.3,1.15)}
   .vtrack.low i{background:var(--warn)} .vtrack.high i{background:var(--good)}
-  .vtrack b{position:absolute;left:0;right:0;bottom:6px;font-family:"Baloo 2",sans-serif;font-size:24px;line-height:1;
+  .vtrack b{position:absolute;left:0;right:0;bottom:6px;font-family:var(--f-head),sans-serif;font-size:24px;line-height:1;
     transition:bottom 1.2s cubic-bezier(.2,.9,.3,1.15)}
   .vtrack b.inside{color:#fff}
   .vname{font-weight:800;font-size:14px;margin-top:8px;line-height:1.25}
@@ -220,7 +226,7 @@
   .gtitle{color:var(--ink);opacity:.7;margin-bottom:10px}
   .grow-row + .grow-row{margin-top:12px}
   .gr-top{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:14.5px}
-  .gr-num{font-family:"Baloo 2",sans-serif;font-size:17px;white-space:nowrap}
+  .gr-num{font-family:var(--f-head),sans-serif;font-size:17px;white-space:nowrap}
   .gr-num s{text-decoration:none;opacity:.55}
   .gr-num b{color:var(--c);font-size:21px}
   .hbar{display:flex;height:16px;background:#fff;border-radius:99px;overflow:hidden;margin-top:5px}
@@ -239,7 +245,7 @@
 
   /* ---------- v4: fewer words, more pictures ---------- */
   .hero h1{font-size:50px}
-  .step{text-align:center;font-family:"Baloo 2",sans-serif;font-size:20px;font-weight:700;color:var(--maroon)}
+  .step{text-align:center;font-family:var(--f-head),sans-serif;font-size:20px;font-weight:700;color:var(--maroon)}
   .step .e{font-size:44px}
   .certbar{padding:16px 22px;gap:16px;flex-wrap:wrap}
   .certbar .seal{font-size:44px}
@@ -261,7 +267,7 @@
   .boost{flex:1}
   .boost{background:var(--soft);border-radius:18px;padding:10px 8px;text-align:center;line-height:1.15}
   .boost .be{font-size:26px;display:block}
-  .boost .bn{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:30px;color:var(--c);display:block}
+  .boost .bn{font-family:var(--f-head),sans-serif;font-weight:800;font-size:30px;color:var(--c);display:block}
   .boost .bn small{font-size:16px}
   .boost .bl{font-size:12.5px;font-weight:800;color:var(--muted);display:block}
   .cta{padding:12px 16px}
@@ -280,11 +286,11 @@
   .fsel select:hover,.fsel select:focus{border-color:var(--gold);outline:none}
   .fsel select.on{background:var(--pink);border-color:var(--maroon)}
   .fclear{font-size:14px!important;padding:9px 16px!important}
-  .fcount{font-weight:800;color:var(--maroon);margin-left:auto;font-family:"Baloo 2",sans-serif;font-size:18px}
-  .empty{text-align:center;padding:40px 10px;font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--muted)}
+  .fcount{font-weight:800;color:var(--maroon);margin-left:auto;font-family:var(--f-head),sans-serif;font-size:18px}
+  .empty{text-align:center;padding:40px 10px;font-family:var(--f-head),sans-serif;font-size:22px;color:var(--muted)}
   .pdfrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(135deg,#fff3d0,#fbe3e1);border-radius:20px;padding:16px 20px;margin-bottom:16px}
   .pdfrow .pe{font-size:40px}
-  .pdfrow b{font-family:"Baloo 2",sans-serif;font-size:22px;color:var(--maroon);flex:1;min-width:180px}
+  .pdfrow b{font-family:var(--f-head),sans-serif;font-size:22px;color:var(--maroon);flex:1;min-width:180px}
 
 
   /* ---------- multi-select filters ---------- */
@@ -313,7 +319,7 @@
   .grid td:first-child{text-align:left;padding-left:18px}
   .grid tbody tr:not(.grp){transition:background .15s}
   .grid tbody tr:not(.grp):hover{background:var(--gold-soft)}
-  .grid tr.grp td{background:var(--pink);color:var(--maroon);font-weight:800;font-family:"Baloo 2",sans-serif;font-size:16px;text-align:left}
+  .grid tr.grp td{background:var(--pink);color:var(--maroon);font-weight:800;font-family:var(--f-head),sans-serif;font-size:16px;text-align:left}
   .grid a{text-decoration:none}
   .grid a:hover{text-decoration:underline}
   .grid .sub{display:block;font-size:12px;color:var(--muted);font-weight:600}
@@ -378,7 +384,7 @@
     box-shadow:0 6px 0 #f3e3c2;transition:transform .15s,box-shadow .15s}
   .browse:hover{transform:translateY(-2px);box-shadow:0 8px 0 #f3e3c2}
   .browse:active{transform:translateY(3px);box-shadow:0 2px 0 #f3e3c2}
-  .browse .bl b{display:block;font-family:"Baloo 2",sans-serif;font-size:20px;color:var(--maroon);line-height:1.2}
+  .browse .bl b{display:block;font-family:var(--f-head),sans-serif;font-size:20px;color:var(--maroon);line-height:1.2}
   .browse .bl small{display:block;font-size:14px;font-weight:700;color:var(--muted)}
   .bpill{flex:none;display:flex;align-items:center;gap:6px;background:var(--maroon);color:#fff;font-weight:800;font-size:15px;padding:10px 16px;border-radius:99px;
     box-shadow:0 4px 0 #45090d;white-space:nowrap}
@@ -501,7 +507,7 @@
     .fdd[open] > summary::before{content:"";position:fixed;inset:0;background:rgba(42,31,28,.38);z-index:60;animation:fadein .2s both}
     .fpanel{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:61;min-width:0;max-height:75vh;overflow:auto;border-radius:24px 24px 0 0;
       padding:8px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(42,31,28,.25);animation:sheet .25s cubic-bezier(.2,.9,.3,1) both}
-    .fhead{display:block;font-family:"Baloo 2",sans-serif;font-size:20px;color:var(--maroon);padding:10px 4px 6px;position:relative}
+    .fhead{display:block;font-family:var(--f-head),sans-serif;font-size:20px;color:var(--maroon);padding:10px 4px 6px;position:relative}
     .fhead::before{content:"";position:absolute;left:50%;top:-2px;width:44px;height:5px;border-radius:9px;background:#e8d9cf;transform:translateX(-50%)}
     .fpanel label{padding:14px 8px;font-size:16.5px;white-space:normal;border-bottom:1px solid #f6ece4;border-radius:0}
     .fpanel input{width:26px;height:26px}
@@ -613,7 +619,7 @@
   .savebig:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
   .savebig:disabled{opacity:.6}
   .savebig .se{font-size:34px}
-  .savebig b{font-family:"Baloo 2",sans-serif;font-size:19px;color:var(--maroon)}
+  .savebig b{font-family:var(--f-head),sans-serif;font-size:19px;color:var(--maroon)}
   .savebig small{font-size:13px;color:var(--muted);font-weight:700}
   .savecard.flash{animation:flash 1.2s ease}
   @keyframes flash{0%,100%{box-shadow:0 12px 34px rgba(107,26,31,.06)}35%{box-shadow:0 0 0 5px var(--gold),0 12px 34px rgba(107,26,31,.1)}}
@@ -671,33 +677,328 @@
     .turnhint{font-size:12px;padding:6px 10px}
   }
   @media (max-width:700px){ .allhead h2{white-space:nowrap;font-size:21px} }
+  /* ---------- v20: simpler screens + four looks (themes). Everything reads its colors and shapes from the variables below. ---------- */
+  :root{--ink:#2b1216;--maroon:#6b1a1f;--onp:#fff;--hot:#e0457b;--blush:#ffe3ec;--shadow:#f7a8c0;--line:#f6cbd8;--bg:#fff1f5;--gold:#f2b632;--gold-soft:#fff3d1;
+    --pink:#ffe3ec;--muted:#7d5f66;--panel:#fff;--edge:var(--ink);--bw:3px;--r:18px;--r-s:13px;--r-btn:14px;
+    --sh-panel:9px 9px 0 var(--shadow);--sh-item:5px 5px 0 var(--shadow);--sh-btn:6px 6px 0 var(--ink);--sh-s:3px 3px 0 var(--ink);
+    --f-head:Archivo;--f-body:Nunito;--f-script:"Playfair Display";--em-style:italic;--em-upper:none;--em-color:var(--hot);--em-size:1.06em;--burst-r:50%;--onfill:#ffc2d6;--hw:900;--hw2:800;--upper:uppercase;--track:.04em;--h1:clamp(40px,8.2vw,76px);
+    --page:repeating-linear-gradient(90deg,#fff5f8 0 56px,#ffe9f0 56px 112px)}
+  /* Look 2 — Bobcat Classic: maroon and gold, calm and official */
+  html[data-theme="classic"]{--ink:#2a1f1c;--maroon:#501214;--hot:#a07a2c;--blush:#f5ecdb;--shadow:#e7dcc6;--line:#e8dcc7;--bg:#faf6ee;--gold:#d9ae4f;--gold-soft:#fbf2dc;
+    --pink:#f5ecdb;--muted:#6f625a;--edge:#e3d6bf;--bw:1.5px;--r:20px;--r-s:14px;--r-btn:12px;
+    --sh-panel:0 14px 34px rgba(80,18,20,.10);--sh-item:0 6px 16px rgba(80,18,20,.08);--sh-btn:0 8px 18px rgba(80,18,20,.28);--sh-s:0 3px 8px rgba(80,18,20,.14);
+    --hw:800;--hw2:800;--upper:none;--track:0;--h1:clamp(38px,7.4vw,66px);
+    --page:radial-gradient(1200px 500px at 85% -10%,#f3e3bd 0,transparent 60%),#faf6ee}
+  /* Look 3 — Boutique: soft pink, black, and a fancy serif */
+  html[data-theme="boutique"]{--ink:#1c1518;--maroon:#1c1518;--hot:#e8457f;--blush:#fde6ee;--shadow:#f9cfdd;--line:#f6d3df;--bg:#fff4f7;--gold:#f6c7d6;--gold-soft:#fff0f5;
+    --pink:#fde6ee;--muted:#7a6269;--edge:#f3c2d2;--bw:1.5px;--r:28px;--r-s:20px;--r-btn:99px;
+    --sh-panel:0 18px 40px rgba(232,69,127,.16);--sh-item:0 8px 20px rgba(232,69,127,.12);--sh-btn:0 10px 22px rgba(28,21,24,.25);--sh-s:0 4px 10px rgba(232,69,127,.18);
+    --f-head:"Playfair Display";--hw:800;--hw2:700;--upper:none;--track:0;--h1:clamp(40px,8vw,74px);
+    --page:repeating-linear-gradient(90deg,#fff 0 22px,#ffeef3 22px 44px)}
+  /* Look 4 — Workshop: orange, charcoal, square corners, like a big store sign */
+  html[data-theme="workshop"]{--ink:#1f1c1a;--maroon:#c9500e;--hot:#e5631a;--blush:#ffe9d6;--shadow:#1f1c1a;--line:#e3d9cd;--bg:#f4f0ea;--gold:#ffc933;--gold-soft:#fff4cf;
+    --pink:#ffe9d6;--muted:#6b625b;--edge:var(--ink);--bw:3px;--r:6px;--r-s:5px;--r-btn:5px;
+    --sh-panel:8px 8px 0 var(--ink);--sh-item:4px 4px 0 var(--ink);--sh-btn:5px 5px 0 var(--ink);--sh-s:3px 3px 0 var(--ink);
+    --f-head:"Barlow Condensed";--hw:800;--hw2:700;--upper:uppercase;--track:.03em;--h1:clamp(50px,10vw,96px);
+    --page:radial-gradient(#d9d0c4 2px,transparent 2.6px) 0 0/26px 26px,#f4f0ea}
+
+  /* ===== five more looks ===== */
+  /* 1 — Varsity: game-day block letters, maroon and gold */
+  html[data-theme="varsity"]{--ink:#1d1a1a;--maroon:#501214;--hot:#8f6b12;--blush:#f3ead7;--shadow:#d0a441;--line:#e2d6bd;--bg:#f7f2e6;--gold:#e7b53c;--gold-soft:#fbf3dc;
+    --pink:#f3ead7;--muted:#6b635a;--edge:#1d1a1a;--bw:3px;--r:10px;--r-s:8px;--r-btn:8px;--onfill:#e7b53c;
+    --sh-panel:8px 8px 0 var(--shadow);--sh-item:4px 4px 0 var(--shadow);--sh-btn:5px 5px 0 var(--ink);--sh-s:3px 3px 0 var(--ink);
+    --f-head:Graduate;--f-body:Barlow;--f-script:Graduate;--em-style:normal;--em-upper:uppercase;--em-color:var(--maroon);--em-size:1em;
+    --hw:400;--hw2:400;--upper:uppercase;--track:.03em;--h1:clamp(32px,6.4vw,60px);
+    --page:repeating-linear-gradient(-45deg,#f7f2e6 0 22px,#f0e7d2 22px 44px)}
+  html[data-theme="varsity"] .x-h1{text-shadow:3px 3px 0 var(--gold);line-height:1.08}
+  html[data-theme="varsity"] :is(.x-qt,.x-row h3){font-family:var(--f-body),sans-serif;font-weight:800!important;text-transform:none;letter-spacing:0}
+  /* 2 — Blueprint: engineer's drawing paper, grid lines, typewriter text */
+  html[data-theme="blueprint"]{--ink:#0b2545;--maroon:#0b3d91;--hot:#0a7fc2;--blush:#dcebfa;--shadow:#0b2545;--line:#b9cfe8;--bg:#eaf2fb;--gold:#ffd166;--gold-soft:#fff6d9;
+    --pink:#dcebfa;--muted:#4a6079;--edge:#0b2545;--bw:1.5px;--r:3px;--r-s:3px;--r-btn:3px;--burst-r:6px;--onfill:#ffd166;
+    --sh-panel:6px 6px 0 rgba(11,37,69,.16);--sh-item:3px 3px 0 rgba(11,37,69,.16);--sh-btn:4px 4px 0 var(--ink);--sh-s:2px 2px 0 var(--ink);
+    --f-head:"Space Grotesk";--f-body:"IBM Plex Mono";--f-script:"IBM Plex Mono";--em-style:italic;--em-size:.94em;
+    --hw:700;--hw2:700;--upper:none;--track:0;--h1:clamp(34px,6.8vw,62px);
+    --page:linear-gradient(#cbdcf1 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#cbdcf1 1px,transparent 1px) 0 0/24px 24px,#eaf2fb}
+  html[data-theme="blueprint"] body{font-size:15px}
+  /* 3 — Clean: plain, modern, lots of white space */
+  html[data-theme="clean"]{--ink:#111315;--maroon:#5a1418;--hot:#5a1418;--blush:#eeeef1;--shadow:#e3e3e8;--line:#e4e4e9;--bg:#f5f5f7;--gold:#f0c24b;--gold-soft:#f6f6f8;
+    --pink:#eeeef1;--muted:#6b6f76;--edge:#e2e2e7;--bw:1px;--r:24px;--r-s:14px;--r-btn:14px;--onfill:#f0c24b;
+    --sh-panel:0 12px 32px rgba(0,0,0,.07);--sh-item:0 2px 8px rgba(0,0,0,.05);--sh-btn:0 6px 14px rgba(90,20,24,.25);--sh-s:0 1px 3px rgba(0,0,0,.10);
+    --f-head:Inter;--f-body:Inter;--f-script:Inter;--em-style:normal;--em-size:1em;
+    --hw:800;--hw2:700;--upper:none;--track:-.01em;--h1:clamp(38px,7.4vw,68px);--page:#f5f5f7}
+  /* 4 — Trail: outdoors, forest green and burnt orange, tall condensed letters */
+  html[data-theme="trail"]{--ink:#22301f;--maroon:#2f5d3a;--hot:#c2601c;--blush:#e9e4d0;--shadow:#bdb492;--line:#d8d1b6;--bg:#f1ecdc;--gold:#e9b44c;--gold-soft:#f8f0d8;
+    --pink:#e9e4d0;--muted:#5f6654;--edge:#22301f;--bw:2px;--r:14px;--r-s:10px;--r-btn:10px;--onfill:#e9b44c;
+    --sh-panel:6px 6px 0 var(--shadow);--sh-item:3px 3px 0 var(--shadow);--sh-btn:0 5px 0 #1b3a24;--sh-s:0 3px 0 var(--ink);
+    --f-head:Oswald;--f-body:"Source Sans 3";--f-script:Oswald;--em-style:normal;--em-upper:uppercase;--em-size:1em;
+    --hw:700;--hw2:600;--upper:uppercase;--track:.04em;--h1:clamp(42px,8.2vw,74px);
+    --page:radial-gradient(900px 420px at 12% -5%,#e2dbc0 0,transparent 62%),radial-gradient(800px 500px at 100% 100%,#dfe3c8 0,transparent 60%),#f1ecdc}
+  /* 5 — Press: black and white like a newspaper, serif type, one red */
+  html[data-theme="press"]{--ink:#161616;--maroon:#161616;--hot:#b3261e;--blush:#f1eee8;--shadow:#161616;--line:#d9d5cc;--bg:#fbfaf6;--gold:#f3e7b3;--gold-soft:#f4f1ea;
+    --pink:#f1eee8;--muted:#5c5a55;--edge:#161616;--bw:1.5px;--r:0px;--r-s:0px;--r-btn:0px;--onfill:#f3e7b3;
+    --sh-panel:none;--sh-item:none;--sh-btn:none;--sh-s:none;
+    --f-head:"DM Serif Display";--f-body:"Source Serif 4";--f-script:"DM Serif Display";--em-style:italic;--em-size:1em;
+    --hw:400;--hw2:400;--upper:none;--track:0;--h1:clamp(42px,8.4vw,80px);--page:#fbfaf6}
+  html[data-theme="press"] :is(.x-home,.x-quiz.stage,.x-top1,.x-box){border-top-width:6px;border-top-style:double}
+  html[data-theme="press"] body{font-size:17px}
+  html:is([data-theme="varsity"],[data-theme="press"]) :is(h1,h2,h3,.brand,.savebig b,.navb){font-weight:400!important}
+  .sc-h{display:none}
+  html:is([data-theme="blush"],[data-theme="boutique"]) .sc-h{display:inline}
+  html:is([data-theme="blush"],[data-theme="boutique"]) .sc-m{display:none}
+
+  html{background:var(--page)}
+  body{font-family:var(--f-body),-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  body{background:none!important;min-height:100%;height:auto}
+  .blob{display:none!important}
+  .ic{display:inline-block;vertical-align:-.16em;flex:none}
+  .ic .a{fill:var(--fillc,var(--hot));stroke:none;opacity:.3}
+  .ic .s{fill:currentColor;stroke:none}
+  .ic.star{fill:var(--gold);stroke:var(--ink);stroke-width:1.3}
+  header{padding:14px 20px}
+  .brand{font-weight:var(--hw);text-transform:var(--upper);letter-spacing:.01em;font-size:20px;color:var(--ink)}
+  .brand .paw{color:var(--maroon);font-size:1.15em}
+  .nav{border:var(--bw) solid var(--edge);border-radius:var(--r-s);padding:3px;background:var(--panel);box-shadow:var(--sh-s)}
+  .navb{border-radius:calc(var(--r-s) - 4px);font-family:var(--f-head),Nunito,sans-serif;font-weight:var(--hw2);text-transform:var(--upper);font-size:14px;letter-spacing:var(--track);color:var(--ink)}
+  .navb.on{background:var(--maroon);color:var(--onp)}
+  .card{border:var(--bw) solid var(--edge);border-radius:var(--r);box-shadow:var(--sh-panel)}
+  footer{color:var(--muted)}
+
+  /* small "look" picker in the footer */
+  .x-themes{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:12px;font-weight:700;color:var(--muted)}
+  .x-themes button{border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;border-radius:99px;padding:4px 11px;cursor:pointer}
+  .x-themes button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  .x-wrap{max-width:780px;margin:0 auto;position:relative}
+  .x-sign{display:flex;align-items:center;gap:8px;width:fit-content;background:var(--ink);color:#fff;font-family:var(--f-head),sans-serif;font-weight:var(--hw2);font-size:13px;letter-spacing:.12em;
+    text-transform:uppercase;padding:7px 14px;border-radius:calc(var(--r-s) / 2)}
+  .x-sign .ic{font-size:1.25em}
+  .x-big{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:0 38px;border:var(--bw) solid var(--edge);border-radius:var(--r-btn);
+    background:var(--maroon);color:var(--onp);font-family:var(--f-head),sans-serif;font-weight:var(--hw);font-size:24px;letter-spacing:var(--track);text-transform:var(--upper);
+    box-shadow:var(--sh-btn);cursor:pointer;text-decoration:none;transition:transform .1s,filter .1s}
+  .x-big:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .x-big:active{transform:translateY(3px)}
+  .x-big:disabled{opacity:.4;cursor:not-allowed;transform:none;filter:none}
+  .x-big .ar{display:inline-block;animation:xnudge 1.3s ease-in-out infinite}
+  @keyframes xnudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  .x-link{border:0;background:none;font:inherit;font-weight:800;color:var(--maroon);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 4px}
+
+  /* ----- start page ----- */
+  .x-home{background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r);box-shadow:var(--sh-panel);padding:44px 44px 30px;margin-top:10px}
+  .x-h1{font-family:var(--f-head),sans-serif;font-size:var(--h1);line-height:.98;font-weight:var(--hw);text-transform:var(--upper);letter-spacing:-.015em;color:var(--ink);margin:18px 0 14px}
+  .x-h1 em{font-family:var(--f-script),Georgia,serif;font-style:var(--em-style);font-weight:inherit;text-transform:var(--em-upper);letter-spacing:0;color:var(--em-color);font-size:var(--em-size)}
+  html:is(:not([data-theme]),[data-theme="blush"],[data-theme="classic"],[data-theme="boutique"],[data-theme="workshop"]) .x-h1 em{font-weight:700}
+  .x-sub{font-size:20px;font-weight:700;margin:0 0 24px;max-width:30em}
+  .x-fine{font-size:14px;font-weight:700;color:var(--muted);margin:16px 0 0}
+  .x-burst{position:absolute;top:-8px;right:26px;width:112px;height:112px;border-radius:var(--burst-r);background:var(--gold);border:var(--bw) solid var(--edge);color:var(--ink);
+    display:grid;place-items:center;text-align:center;font-family:var(--f-head),sans-serif;font-weight:var(--hw);font-size:15px;line-height:1.05;text-transform:uppercase;
+    transform:rotate(10deg);box-shadow:var(--sh-s);animation:xwob 4s ease-in-out infinite}
+  .x-burst b{display:block;font-size:27px}
+  @keyframes xwob{0%,100%{transform:rotate(10deg)}50%{transform:rotate(4deg) scale(1.04)}}
+  .x-homefoot{margin-top:20px;padding-top:12px;border-top:2px dashed var(--line)}
+
+  /* ----- questions ----- */
+  .x-quiz.stage{display:block;min-height:0;padding:22px 30px 34px;background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r);box-shadow:var(--sh-panel);margin-top:10px}
+  .x-top{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+  .x-back{flex:none;width:48px;height:48px;border:var(--bw) solid var(--edge);border-radius:var(--r-s);background:var(--panel);font-size:22px;font-weight:900;color:var(--ink);
+    box-shadow:var(--sh-s);display:grid;place-items:center;cursor:pointer}
+  .x-back:active{transform:translateY(2px)}
+  .x-prog{flex:1;min-width:0}
+  .x-prog span{display:block;font-family:var(--f-head),sans-serif;font-weight:var(--hw2);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+  .x-bar{height:16px;border:var(--bw) solid var(--edge);border-radius:99px;background:var(--blush);overflow:hidden}
+  .x-bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--hot) 0 10px,color-mix(in srgb,var(--hot) 78%,#fff) 10px 20px);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+  .x-kick{display:inline-flex;align-items:center;gap:8px;background:var(--blush);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;color:var(--maroon)}
+  .x-kick .ic{font-size:1.3em}
+  .x-qt{font-family:var(--f-head),sans-serif;font-size:clamp(25px,4.6vw,38px);line-height:1.12;font-weight:var(--hw2);color:var(--ink);margin:14px 0 6px;letter-spacing:-.01em}
+  html[data-theme="workshop"] .x-qt{font-size:clamp(28px,5.2vw,44px);letter-spacing:0}
+  .x-hint{font-weight:700;color:var(--muted);margin:0}
+  .x-opts{display:grid;gap:12px;margin-top:22px}
+  .x-opts.five{grid-template-columns:repeat(5,1fr)}
+  .x-opts.few{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .x-opts.many{grid-template-columns:repeat(2,1fr);gap:10px;--c:var(--hot)}
+  .x-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:118px;padding:12px 8px;text-align:center;
+    border:var(--bw) solid var(--edge);border-radius:var(--r-s);background:var(--panel);color:var(--ink);font:inherit;font-weight:800;font-size:16px;line-height:1.2;
+    box-shadow:var(--sh-item);cursor:pointer;transition:transform .1s,background .15s}
+  .x-opt .f{font-size:40px;line-height:1;display:grid;place-items:center}
+  .x-opt .f svg:not(.ic){width:46px;height:auto;display:block}
+  .x-opt:hover{transform:translateY(-3px);background:var(--gold-soft)}
+  .x-opt:active{transform:translateY(2px)}
+  .x-opt.on{background:var(--maroon);color:var(--onp);--fillc:var(--onfill)}
+  .x-medals{display:flex;gap:0}.x-medals.n0{opacity:.3}.x-medals.n2 .ic{margin:0 -5px}
+  .x-opts.many .x-opt{flex-direction:row;justify-content:flex-start;text-align:left;min-height:62px;padding:8px 14px;font-size:15.5px;gap:12px}
+  .x-opts.many .x-opt.on::after{content:"✓";margin-left:auto;font-weight:900}
+  .x-finish{display:flex;margin-top:24px}
+  .x-finish .x-big{flex:1}
+
+  /* ----- results ----- */
+  .x-res > * + *{margin-top:22px}
+  .x-h2{display:flex;align-items:center;gap:10px;font-family:var(--f-head),sans-serif;font-size:23px;font-weight:var(--hw);text-transform:var(--upper);letter-spacing:.02em;color:var(--ink);margin:36px 0 -8px!important}
+  .x-pick{text-decoration:none;color:var(--ink);font-weight:400;transition:transform .12s}
+  .x-pick:hover{transform:translateY(-3px)}
+  .x-top1{display:grid;grid-template-columns:230px 1fr;background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r);box-shadow:var(--sh-panel);overflow:hidden}
+  .x-art{background:var(--soft);display:grid;place-items:center;padding:22px;border-right:var(--bw) solid var(--edge)}
+  .x-art svg{width:100%;max-width:190px;height:auto}
+  .x-t1{padding:24px 26px 26px;min-width:0}
+  .x-ribbon{display:inline-block;background:var(--hot);color:#fff;font-family:var(--f-head),sans-serif;font-weight:var(--hw);font-size:13px;letter-spacing:.1em;
+    text-transform:uppercase;padding:6px 12px;border-radius:6px;transform:rotate(-2deg)}
+  .x-top1 h3{font-family:var(--f-head),sans-serif;font-size:clamp(26px,4.4vw,36px);line-height:1.06;font-weight:var(--hw);margin:12px 0 8px;color:var(--ink)}
+  .x-meta{font-size:14.5px;font-weight:700;color:var(--muted);margin:0}
+  .x-meta .ok{color:#237a52;white-space:nowrap}
+  .x-why{font-size:16.5px;font-weight:700;margin:10px 0 18px}
+  .x-why b{color:var(--c)}
+  .x-top1 .x-big{font-size:19px;min-height:60px;padding:0 24px}
+  .x-login{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--gold-soft);border:var(--bw) dashed var(--edge);border-radius:var(--r-s);padding:14px 18px;font-weight:700}
+  .x-login .k{font-size:34px;color:var(--maroon);line-height:1}
+  .x-login p{flex:1;min-width:200px;margin:0}
+  .x-login a{flex:none;background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r-btn);padding:10px 16px;font-family:var(--f-head),sans-serif;font-weight:var(--hw2);
+    text-transform:var(--upper);font-size:14.5px;letter-spacing:var(--track);color:var(--ink);text-decoration:none;box-shadow:var(--sh-s)}
+  .x-rows{display:grid;gap:12px}
+  .x-row{display:grid;grid-template-columns:76px 1fr auto;align-items:center;gap:16px;background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r-s);
+    padding:12px 16px 12px 12px;box-shadow:var(--sh-item)}
+  .x-row > span{min-width:0}
+  .x-thumb{width:76px;height:64px;border-radius:calc(var(--r-s) - 4px);background:var(--soft);display:grid;place-items:center;border:var(--bw) solid var(--edge)}
+  .x-thumb svg{width:58px;height:auto}
+  .x-row h3{font-family:var(--f-head),sans-serif;font-size:19px;line-height:1.15;font-weight:var(--hw2);margin:0 0 3px;color:var(--ink)}
+  .x-row .x-why{font-size:14px;margin:3px 0 0}
+  .x-open{flex:none;background:var(--maroon);color:var(--onp);border:var(--bw) solid var(--edge);border-radius:var(--r-btn);padding:10px 16px;font-family:var(--f-head),sans-serif;
+    font-weight:var(--hw2);font-size:14.5px;letter-spacing:var(--track);text-transform:var(--upper);white-space:nowrap}
+  .x-more summary{list-style:none;cursor:pointer;text-align:center;font-family:var(--f-head),sans-serif;font-weight:var(--hw2);text-transform:var(--upper);letter-spacing:var(--track);
+    font-size:15.5px;border:var(--bw) solid var(--edge);border-radius:var(--r-btn);background:var(--panel);padding:13px;box-shadow:var(--sh-s)}
+  .x-more summary::-webkit-details-marker{display:none}
+  .x-more[open] summary{display:none}
+  .x-box{background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r);box-shadow:var(--sh-panel);padding:20px 22px}
+  .x-sk{display:grid;grid-template-columns:minmax(120px,230px) 1fr 38px 70px;align-items:center;gap:12px;padding:7px 0;font-weight:800}
+  .x-skn{display:flex;align-items:center;gap:9px}.x-skn .ic{font-size:1.35em;color:var(--c)}
+  .x-skbar{height:18px;border:var(--bw) solid var(--edge);border-radius:99px;background:var(--panel);overflow:hidden}
+  .x-skbar i{display:block;height:100%;width:0;background:var(--c);transition:width .9s cubic-bezier(.2,.9,.3,1.1)}
+  .x-sk b{font-family:var(--f-head),sans-serif;font-size:19px;text-align:right}
+  .x-skw{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+  .x-sk.hi .x-skw{color:#237a52}.x-sk.lo .x-skw{color:var(--hot)}
+  .x-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .x-res .savebig{border:var(--bw) solid var(--edge);border-radius:var(--r-s);background:var(--panel);box-shadow:var(--sh-item)}
+  .x-res .savebig .se{color:var(--maroon)}
+  .x-res .savebig b{font-family:var(--f-head),sans-serif;color:var(--ink)}
+  .x-res .btn.ghost{display:inline-flex;align-items:center;gap:8px;border:var(--bw) solid var(--edge);border-radius:var(--r-btn);box-shadow:var(--sh-s);color:var(--ink);font-size:15px;padding:10px 16px;text-decoration:none}
+  .x-res details.staff{margin-top:16px}
+  .x-res details.staff summary{cursor:pointer;font-weight:800;color:var(--muted)}
+  .x-gaps{display:flex;gap:10px;flex-wrap:wrap}
+
+  @media (max-width:700px){
+    header{padding:12px 14px 4px;justify-content:center}
+    main{padding-left:14px;padding-right:14px}
+    .x-home{padding:26px 20px 20px}
+    .x-burst{position:static;float:right;width:84px;height:84px;font-size:11px;margin:-6px -4px 4px 8px}
+    .x-burst b{font-size:20px}
+    .x-home .x-sign{font-size:11px;max-width:calc(100% - 100px)}
+    .x-sub{font-size:17px}
+    .x-big{width:100%;min-height:66px;font-size:21px;padding:0 16px}
+    .x-quiz.stage{padding:16px 16px 22px}
+    .x-top{margin-bottom:18px;gap:10px}
+    .x-back{width:44px;height:44px}
+    .x-opts.five,.x-opts.few{grid-template-columns:1fr;gap:9px}
+    .x-opts.five .x-opt,.x-opts.few .x-opt{flex-direction:row;justify-content:flex-start;text-align:left;min-height:60px;padding:8px 16px;gap:14px;font-size:17px}
+    .x-opts.five .x-opt .f,.x-opts.few .x-opt .f{font-size:32px}
+    .x-opts.many{grid-template-columns:1fr;gap:8px}
+    .x-opts.many .x-opt{min-height:54px}
+    .x-opt .f svg:not(.ic){width:38px}
+    .x-top1{grid-template-columns:1fr}
+    .x-art{border-right:0;border-bottom:var(--bw) solid var(--edge);padding:14px}
+    .x-art svg{max-width:130px}
+    .x-t1{padding:18px 18px 20px}
+    .x-row{grid-template-columns:56px 1fr;gap:12px;padding:10px 12px 10px 10px}
+    .x-thumb{width:56px;height:50px}.x-thumb svg{width:42px}
+    .x-row h3{font-size:16.5px}
+    .x-open{grid-column:1/-1;text-align:center}
+    .x-sk{grid-template-columns:1fr 38px;gap:4px 10px}
+    .x-sk .x-skn{grid-column:1/-1}
+    .x-skw{display:none}
+    .x-login a{flex:1;text-align:center}
+    .x-h2{font-size:20px}
+    .x-res .savebig small{display:none}
+    html:not([data-theme="classic"]):not([data-theme="boutique"]){--sh-panel:6px 6px 0 var(--shadow)}
+  }
+
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 <header>
-  <div class="brand"><span class="paw">🐾</span> Bobcat Course Match</div>
+  <div class="brand"><span class="paw" data-ic="paw"></span> Bobcat Course Match</div>
   <nav class="nav">
-    <button class="navb" data-page="survey">📝 My match</button>
-    <button class="navb" data-page="all">🗂️ All courses</button>
+    <button class="navb" data-page="survey"><span data-ic="target"></span> My match</button>
+    <button class="navb" data-page="all"><span data-ic="list"></span> All courses</button>
   </nav>
 </header>
 
 <main id="app"></main>
-<footer>Student prototype · course list from public Coursera and Texas State pages, Nov 2026</footer>
+<footer>Student prototype · course list from public Coursera and Texas State pages, Nov 2026
+  <div class="x-themes" id="themes"><span>Look:</span><button type="button" data-t="varsity">Varsity</button><button type="button" data-t="blueprint">Blueprint</button><button type="button" data-t="clean">Clean</button><button type="button" data-t="trail">Trail</button><button type="button" data-t="press">Press</button><button type="button" data-t="workshop">Workshop</button><button type="button" data-t="classic">Classic</button><button type="button" data-t="blush">Blush</button><button type="button" data-t="boutique">Boutique</button></div>
+</footer>
 
 <script>
+/* ============================================================
+   0) ICONS — our own small drawings, used everywhere instead of emoji.
+      Each one is 1em wide, so it grows and shrinks with the text around it.
+   ============================================================ */
+const HEART_D = "M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z";
+const ICONS = {
+  lead:`<path class="a" d="M5 4h12l-2.5 4 2.5 4H5z"/><path d="M5 21V4h12l-2.5 4 2.5 4H5"/>`,
+  team:`<circle class="a" cx="9" cy="8" r="3.2"/><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.2" cy="9" r="2.4"/><path d="M16.5 14.3c2.6.4 4.5 2.7 4.5 5.7"/>`,
+  comm:`<path class="a" d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12.3h5"/>`,
+  make:`<path class="a" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/>`,
+  data:`<rect class="a" x="4" y="11" width="4" height="9" rx="1"/><rect class="a" x="10" y="5" width="4" height="15" rx="1"/><rect class="a" x="16" y="14" width="4" height="6" rx="1"/><rect x="4" y="11" width="4" height="9" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="14" width="4" height="6" rx="1"/>`,
+  plan:`<rect class="a" x="3" y="5" width="18" height="5"/><rect x="3" y="5" width="18" height="16" rx="2.2"/><path d="M3 10h18M8 3v4M16 3v4M9 15.5l2.2 2.2 4-4.2"/>`,
+  paw:`<g class="s"><ellipse cx="5.6" cy="10.6" rx="2" ry="2.6"/><ellipse cx="9.7" cy="6.3" rx="2" ry="2.7"/><ellipse cx="14.3" cy="6.3" rx="2" ry="2.7"/><ellipse cx="18.4" cy="10.6" rx="2" ry="2.6"/><path d="M12 11.6c-3.1 0-5.8 2.8-5.8 5.4 0 1.7 1.2 2.7 2.8 2.7 1.1 0 1.9-.6 3-.6s1.9.6 3 .6c1.6 0 2.8-1 2.8-2.7 0-2.6-2.7-5.4-5.8-5.400z"/></g>`,
+  clock:`<circle class="a" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>`,
+  key:`<circle class="a" cx="8" cy="15.5" r="4"/><circle cx="8" cy="15.5" r="4"/><path d="M11 12.6L20 3.500M16.3 7.200l3 3M13.8 9.700l2 2"/>`,
+  campus:`<path class="a" d="M5 21V9.500l7-5 7 5V21z"/><path d="M3 21h18M5 21V9.500l7-5 7 5V21M10 21v-5h4v5M9 11.500h.01M15 11.500h.01"/>`,
+  doc:`<path class="a" d="M6.5 3H14l4.5 4.500V21h-12z"/><path d="M6.5 3H14l4.5 4.500V21h-12zM14 3v4.500h4.500M9.5 13h5.500M9.5 16.500h5.5"/>`,
+  copy:`<rect class="a" x="8" y="8" width="12" height="13" rx="2"/><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5.200A2.2 2.2 0 0 0 13.8 3H6.200A2.2 2.2 0 0 0 4 5.200v9.600A2.2 2.2 0 0 0 6.2 17H8"/>`,
+  edit:`<path class="a" d="M4 20h4L19 9l-4-4L4 16z"/><path d="M4 20h4L19 9l-4-4L4 16zM13.2 6.800l4 4"/>`,
+  redo:`<path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.300L4.5 9M4.5 4.500V9H9"/>`,
+  bulb:`<path class="a" d="M12 3a6 6 0 0 0-4 10.500c.7.7 1 1.5 1 2.500h6c0-1 .300-1.8 1-2.500A6 6 0 0 0 12 3z"/><path d="M12 3a6 6 0 0 0-4 10.500c.7.7 1 1.5 1 2.500h6c0-1 .300-1.8 1-2.500A6 6 0 0 0 12 3zM9.5 18.500h5M10.5 21h3"/>`,
+  cert:`<rect class="a" x="3.5" y="4" width="17" height="12" rx="2"/><rect x="3.5" y="4" width="17" height="12" rx="2"/><path d="M7.5 8h7M7.5 11.300h4"/><circle cx="16.5" cy="14.5" r="2.3" fill="var(--panel,#fff)"/><path d="M15 16.500V21l1.5-1 1.5 1v-4.5"/>`,
+  badge:`<circle class="a" cx="12" cy="9" r="5.2"/><circle cx="12" cy="9" r="5.2"/><path d="M9 13.300L7.5 21l4.5-2.4 4.5 2.4-1.5-7.7"/><circle class="s" cx="12" cy="9" r="1.6"/>`,
+  check:`<path d="M5 12.800l4.5 4.500L19 7.5"/>`,
+  spark:`<path class="a" d="M11 3l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2z"/><path d="M11 3l2 5.8 5.8 2-5.8 2-2 5.8-2-5.8-5.8-2 5.8-2zM19 15.500l.800 2.2 2.2.8-2.2.8-.800 2.2-.800-2.2-2.2-.800 2.2-.800z"/>`,
+  trophy:`<path class="a" d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 3.800M16 6h3a3 3 0 0 1-3 3.800M12 13v4M8.5 20.500h7M9.8 17h4.400v3.500H9.800z"/>`,
+  search:`<circle class="a" cx="11" cy="11" r="6.2"/><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/>`,
+  cap:`<path class="a" d="M2 9l10-5 10 5-10 5z"/><path d="M2 9l10-5 10 5-10 5zM6 11.200V16c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.800M22 9v5.5"/>`,
+  staff:`<rect class="a" x="3" y="4" width="18" height="11" rx="1.8"/><rect x="3" y="4" width="18" height="11" rx="1.8"/><path d="M12 15v3M8 21l4-3 4 3M7 8h6M7 11.300h9"/>`,
+  list:`<path d="M9 6h11M9 12h11M9 18h11"/><path stroke-width="3.2" d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>`,
+  heart:`<path class="a" d="${HEART_D}"/><path d="${HEART_D}"/>`,
+  pin:`<path class="a" d="M12 21s-6-5.6-6-10.200a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><path d="M12 21s-6-5.6-6-10.200a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.8" r="2.2"/>`,
+  gift:`<rect class="a" x="4" y="10" width="16" height="10.5" rx="1.2"/><rect x="4" y="10" width="16" height="10.5" rx="1.2"/><path d="M3 6.800h18V10H3zM12 6.800v13.700M12 6.800C10.5 3.5 7 3.3 7 5.200s3.2 1.6 5 1.600c1.5-3.3 5-3.5 5-1.600s-3.2 1.6-5 1.6"/>`,
+  laptop:`<rect class="a" x="5" y="5" width="14" height="10" rx="1.6"/><rect x="5" y="5" width="14" height="10" rx="1.6"/><path d="M3 19h18"/>`,
+  target:`<circle class="a" cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.8"/><circle class="s" cx="12" cy="12" r="1.4"/>`,
+  star:`<path d="M12 3.500l2.6 5.4 5.9.8-4.3 4.1 1 5.800L12 16.900l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>`
+};
+const ic = (k,cls="") => `<svg class="ic ${k==="star"?"star ":""}${cls}" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]||ICONS.spark}</svg>`;
+const STAR = ic("star");
+/* the answer scale: a heart that fills up, from empty (0) to full (4) */
+const heart = k => `<svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><defs><clipPath id="hc${k}"><rect x="0" y="${(20-3.7*k).toFixed(1)}" width="24" height="24"/></clipPath></defs>
+  <path d="${HEART_D}" fill="var(--fillc,var(--hot))" ${k<4?`clip-path="url(#hc${k})"`:""} ${k===0?'opacity="0"':""}/><path d="${HEART_D}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+/* the same scale as a neutral meter: 5 bars, more filled = more true */
+const meter = k => `<svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">${[0,1,2,3,4].map(i=>
+  `<rect x="${(2.2+4.1*i).toFixed(1)}" y="${(17-3.2*i).toFixed(1)}" width="3.2" height="${(4+3.2*i).toFixed(1)}" rx=".8" ${i<=k?'fill="var(--fillc,var(--hot))" stroke="var(--fillc,var(--hot))"':'fill="none" stroke="currentColor" opacity=".45"'} stroke-width="1.2"/>`).join("")}</svg>`;
+/* each look shows the one that suits it (hearts for the pink looks, the meter for the rest) */
+const scaleFace = k => `<span class="sc-m">${meter(k)}</span><span class="sc-h">${heart(k)}</span>`;
+/* how many badges you have: none (faded), one, or a few */
+const medals = n => `<span class="x-medals n${n}">${ic("badge").repeat(n===2?3:1)}</span>`;
+/* which drawing goes with each "what do you want to learn" choice */
+const INT_PIC = {electronics:"pcb", code:"laptop", datasci:"trend", ai:"robot", excel:"grid", security:"shield", pm:"checklist", speaking:"mic",
+  teamwork:"team", time:"clock", design:"phone", marketing:"megaphone", business:"idcard", "3d":"cube", media:"play", xr:"headset", maps:"map", research:"compass"};
+const noEmoji = s => s.replace(/^\S+\s/,"");
 /* ============================================================
    1) SKILL AREAS  — the things the survey scores you on
    ============================================================ */
 const SKILLS = {
-  lead:  {short:"Leading", name:"Leadership",                 e:"🦁", tip:"taking charge, making decisions, guiding a group"},
-  team:  {short:"Teamwork", name:"Collaboration & Community",  e:"🤝", tip:"working with others and getting involved"},
-  comm:  {short:"Talking", name:"Communication",              e:"🎤", tip:"presenting, writing, telling your story"},
-  make:  {short:"Building", name:"Hands-on Tech & Making",     e:"🛠️", tip:"building, designing, and using tech tools"},
-  data:  {short:"Data", name:"Data & Digital Skills",      e:"📊", tip:"spreadsheets, coding, analysis, software"},
-  plan:  {short:"Planning", name:"Planning & Career Readiness",e:"🗓️", tip:"managing projects, time, and job prep"}
+  lead:  {short:"Leading", name:"Leadership",                 e:ic("lead"), tip:"taking charge, making decisions, guiding a group"},
+  team:  {short:"Teamwork", name:"Collaboration & Community",  e:ic("team"), tip:"working with others and getting involved"},
+  comm:  {short:"Talking", name:"Communication",              e:ic("comm"), tip:"presenting, writing, telling your story"},
+  make:  {short:"Building", name:"Hands-on Tech & Making",     e:ic("make"), tip:"building, designing, and using tech tools"},
+  data:  {short:"Data", name:"Data & Digital Skills",      e:ic("data"), tip:"spreadsheets, coding, analysis, software"},
+  plan:  {short:"Planning", name:"Planning & Career Readiness",e:ic("plan"), tip:"managing projects, time, and job prep"}
 };
 
 /* ============================================================
@@ -721,8 +1022,8 @@ const QUESTIONS = [
 ];
 
 const ROLES = [
-  {id:"student", e:"🎒", label:"Student"},
-  {id:"staff",   e:"🏫", label:"Faculty or staff"},
+  {id:"student", e:ic("cap"), label:"Student"},
+  {id:"staff",   e:ic("staff"), label:"Faculty or staff"},
 ];
 const CERT_COUNTS = [["🌱","None yet"],["🌿","1 or 2"],["🌳","3 or more"]];
 
@@ -1002,82 +1303,68 @@ function browseAll(){
 function wireBrowse(){ app.querySelectorAll("[data-goall]").forEach(b=>b.onclick=()=>setPage("all")); }
 
 function home(){
-  app.innerHTML = `
-  <div style="margin-bottom:20px">${certbar()}</div>
-  <div class="card hero">
-    <div>
-      <h1>See which free Coursera courses fit <em>you</em> best.</h1>
-      <button class="btn" id="start">Start 🚀</button>
-      <p class="small muted" style="margin-top:16px">⏱️ 3 min</p>
-    </div>
-    <div class="mascot">🐾</div>
-  </div>
-  <div class="steps">
-    <div class="step"><div class="e">👆</div>Tap answers</div>
-    <div class="step"><div class="e">📊</div>See your skills</div>
-    <div class="step"><div class="e">🎯</div>See your best courses</div>
-  </div>
-  ${browseAll()}`;
+  const n = doneCount(), all = n===TOTAL, some = n>0 && !all;
+  app.innerHTML = `<div class="x-wrap">
+  <section class="x-home">
+    <div class="x-burst"><div><b>100%</b>free for<br>Bobcats</div></div>
+    <div class="x-sign">${ic("paw")} Texas State + Coursera</div>
+    <h1 class="x-h1">Find your <em>perfect</em> free course.</h1>
+    <p class="x-sub">Tap a few quick answers. We pick the courses that fit you.</p>
+    <button class="x-big" id="start">${all?"See my courses":some?"Keep going":"Start"} <span class="ar">→</span></button>
+    <p class="x-fine">${ic("clock")} About 3 minutes · No sign-up</p>
+    <div class="x-homefoot"><button class="x-link" type="button" data-goall>Or just browse all ${CATALOG.length} courses →</button></div>
+  </section></div>`;
   wireBrowse();
-  document.getElementById("start").onclick = ()=>{ track("start"); go("quiz",0); };
+  document.getElementById("start").onclick = ()=>{
+    if(all) return go("results");
+    if(!some) track("start");
+    go("quiz", Math.max(0, STEPS.findIndex((_,x)=>!isDone(x))));
+  };
 }
 
 function quiz(animate){
-  const i = state.i, n = doneCount(), all = n===TOTAL;
+  // one question at a time, in order: never sit past a question that still needs an answer
+  const gap = STEPS.findIndex((_,x)=>!isDone(x));
+  if(gap!==-1 && state.i>gap) state.i = gap;
+  const i = state.i, n = doneCount(), all = n===TOTAL, last = i===TOTAL-1;
   let body;
   if(i===0){
-    body = `<div class="q-emoji">👋</div><div class="q-kicker">First things first</div>
-      <div class="q-text">Hi! Which one are you?</div>
-      <div class="opts">${ROLES.map(r=>opt(r.e, r.label, state.role===r.id, `role:${r.id}`)).join("")}</div>`;
+    body = `<div class="x-kick">${ic("spark")} First things first</div>
+      <h2 class="x-qt">Which one are you?</h2>
+      <div class="x-opts few">${ROLES.map(r=>opt(r.e, r.label, state.role===r.id, `role:${r.id}`)).join("")}</div>`;
   } else if(i<=NQ){
     const k=i-1, Q=QUESTIONS[k];
-    body = `<div class="q-emoji">${Q.e}</div><div class="q-kicker">${SKILLS[Q.s].name}</div>
-      <div class="q-text">${esc(Q.q)}</div>
-      <div class="faces">${SCALE.map((t,x)=>opt(t[0], t[1], state.answers[k]===x+1, `ans:${x+1}`)).join("")}</div>`;
+    body = `<div class="x-kick">${SKILLS[Q.s].e} ${esc(SKILLS[Q.s].name)}</div>
+      <h2 class="x-qt">${esc(Q.q)}</h2>
+      <p class="x-hint">How true is this for you?</p>
+      <div class="x-opts five">${SCALE.map((t,x)=>opt(scaleFace(x), t[1], state.answers[k]===x+1, `ans:${x+1}`)).join("")}</div>`;
   } else if(i===NQ+1){
-    body = `<div class="q-emoji">🏆</div><div class="q-kicker">Almost there</div>
-      <div class="q-text">How many certificates or badges do you have?</div>
-      <div class="opts">${CERT_COUNTS.map((t,x)=>opt(t[0], t[1], state.certs===x, `cert:${x}`)).join("")}</div>`;
+    body = `<div class="x-kick">${ic("trophy")} Almost there</div>
+      <h2 class="x-qt">How many certificates or badges do you have?</h2>
+      <div class="x-opts few">${CERT_COUNTS.map((t,x)=>opt(medals(x), t[1], state.certs===x, `cert:${x}`)).join("")}</div>`;
   } else {
-    const missing = STEPS.map((s,x)=>x).filter(x=>!isDone(x) && x!==i);
-    body = `<div class="q-emoji">✨</div><div class="q-kicker">Last one</div>
-      <div class="q-text">What do you want to learn?</div>
-      <div class="muted">Pick any.</div>
-      <div class="chips">${INTERESTS.map(t=>opt("", t.label, state.interests.has(t.id), `int:${t.id}`)).join("")}</div>
-      <div class="finish"><button class="btn" id="finish" ${all?"":"disabled"}>Show my courses 🎉</button>
-      ${missing.length?`<span class="small muted">${missing.length} left ⬅️</span>`:""}</div>`;
+    body = `<div class="x-kick">${ic("spark")} Last one</div>
+      <h2 class="x-qt">What do you want to learn?</h2>
+      <p class="x-hint">Tap as many as you like.</p>
+      <div class="x-opts many">${INTERESTS.map(t=>opt(pic(INT_PIC[t.id]), noEmoji(t.label), state.interests.has(t.id), `int:${t.id}`)).join("")}</div>
+      <div class="x-finish"><button class="x-big" id="finish" ${all?"":"disabled"}>Show my courses ${ic("spark")}</button></div>`;
   }
-  const list = STEPS.map((s,x)=>{
-    const d=isDone(x), now=x===i;
-    return `<li><button class="qi ${d?"done":""} ${now?"now":""}" data-go="${x}">
-      <span class="ic ${x===state.justDone?"pop":""}">${now?s.e:d?"✓":x+1}</span><span class="lbl">${esc(s.short)}</span></button></li>`;
-  }).join("");
   state.justDone=-1;
 
-  app.innerHTML = `<div class="quiz">
-    <aside class="side">
-      <h3>Your progress</h3>
-      <div class="count">${n} / ${TOTAL}</div>
-      <div class="track"><i style="width:${n/TOTAL*100}%"></i></div>
-      <ol class="qlist">${list}</ol>
-    </aside>
-    <section class="card stage ${animate?"in":""}">
-      <div class="qnav">
-        <button class="qbtn" type="button" data-home>🏠 Home</button>
-        <span class="qarrows">
-          <button class="qbtn qa" type="button" data-prev ${i===0?"disabled":""} aria-label="Previous question">←</button>
-          <button class="qbtn qa" type="button" data-next ${i>=TOTAL-1?"disabled":""} aria-label="Next question">→</button>
-        </span>
+  app.innerHTML = `<div class="x-wrap">
+    <section class="x-quiz stage ${animate?"in":""}">
+      <div class="qnav x-top">
+        <button class="x-back" type="button" data-prev aria-label="${i===0?"Back to start":"Previous question"}">←</button>
+        <div class="x-prog"><span>${last?"Last question":`Question ${i+1} of ${TOTAL}`}</span>
+          <div class="x-bar"><i style="width:${Math.max(n/TOTAL*100,4)}%"></i></div></div>
+        ${isDone(i)&&!last?`<button class="x-back" type="button" data-next aria-label="Next question">→</button>`:""}
       </div>
       ${body}
-
     </section></div>`;
 
-  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b.dataset.v));
-  app.querySelectorAll(".qi").forEach(b=>b.onclick=()=>go("quiz",+b.dataset.go));
-  app.querySelector("[data-home]").onclick = ()=>go("home");
-  app.querySelector("[data-prev]").onclick = ()=>{ if(state.i>0) go("quiz",state.i-1); };
-  app.querySelector("[data-next]").onclick = ()=>{ if(state.i<TOTAL-1) go("quiz",state.i+1); };
+  app.querySelectorAll(".x-opt").forEach(b=>b.onclick=()=>pick(b.dataset.v));
+  app.querySelector("[data-prev]").onclick = ()=>{ state.i>0 ? go("quiz",state.i-1) : go("home"); };
+  const nx = app.querySelector("[data-next]"); if(nx) nx.onclick = ()=>{ if(state.i<TOTAL-1) go("quiz",state.i+1); };
   const f=document.getElementById("finish"); if(f) f.onclick=()=>{
     track("finished/"+(state.role||"unknown"));
     const label = id => (INTERESTS.find(t=>t.id===id)||{label:id}).label.replace(/^\S+\s/,"");
@@ -1086,12 +1373,9 @@ function quiz(animate){
     state.interests.forEach(t=>{ if(!tags.has(t)) track("no-match/"+label(t)); });
     go("results");
   };
-  const nowDot=app.querySelector(".qi.now"), strip=app.querySelector(".qlist");
-  if(nowDot && strip && strip.scrollWidth > strip.clientWidth)      // phone: center the current dot in the strip
-    strip.scrollLeft = nowDot.offsetLeft - strip.clientWidth/2 + nowDot.offsetWidth/2;
 }
 function opt(face,label,on,v){
-  return `<button class="opt ${on?"on":""}" data-v="${v}">${face?`<span class="f">${face}</span>`:""}<span>${esc(label)}</span></button>`;
+  return `<button class="x-opt ${on?"on":""}" type="button" data-v="${v}">${face?`<span class="f">${face}</span>`:""}<span>${esc(label)}</span></button>`;
 }
 function pick(v){
   const [kind,val] = v.split(":"), at = state.i;
@@ -1106,11 +1390,10 @@ function pick(v){
 
 /* update the interest chips, progress and finish button without re-drawing the page */
 function updateInterests(val){
-  const chip = app.querySelector(`.opt[data-v="int:${val}"]`);
+  const chip = app.querySelector(`.x-opt[data-v="int:${val}"]`);
   if(chip) chip.classList.toggle("on", state.interests.has(val));
   const n = doneCount(), all = n===TOTAL;
-  const cnt = app.querySelector(".side .count"); if(cnt) cnt.textContent = `${n} / ${TOTAL}`;
-  const bar = app.querySelector(".track i"); if(bar) bar.style.width = (n/TOTAL*100)+"%";
+  const bar = app.querySelector(".x-bar i"); if(bar) bar.style.width = (n/TOTAL*100)+"%";
   const f = document.getElementById("finish"); if(f) f.disabled = !all;
   saveProgress();
 }
@@ -1193,23 +1476,36 @@ const PICS = {
 const pic = k => `<svg viewBox="0 0 120 90" role="img" aria-hidden="true">${PICS[k]||PICS.trophy}</svg>`;
 
 /* one clickable card. The whole card is a real link to that course's own page. */
-function card(c,x,sc,rank){
-  const main = c.weakest, col = SKILL_COLOR[main];
-  // the 2 skills where this helps most, shown as big "+points" tiles
-  const tiles = c.builds.slice().sort((a,b)=>gain(c,b,sc)-gain(c,a,sc)).slice(0,2).map(s=>{
-    const g = gain(c,s,sc);
-    return `<div class="boost" title="${SKILLS[s].name}: ${ten(sc[s])} now, about ${ten(sc[s]+g)} after (out of 10)">
-      <span class="be">${SKILLS[s].e}</span><span class="bn">${g>0?`<small>▲</small>+${tenG(g)}`:"💯"}</span><span class="bl">${SKILLS[s].name}</span></div>`;
-  }).join("");
-  const earnIcon = {badge:"🏅", certificate:"📜"}[c.earns];
-  return `<a class="pick" href="${c.url}" target="_blank" rel="noopener" style="--c:${col[0]};--soft:${col[1]};animation-delay:${.12*x+.2}s">
-    <div class="art"><span class="rank">${rank}</span>${c.hits.length?'<span class="yours">✨ You asked</span>':""}${pic(c.pic)}</div>
-    <div class="pbody">
+/* the words under each course: who makes it, how long, what you earn */
+function metaLine(c){
+  return `${esc(c.by)} · ${ic("clock")} ${hrsText(c)}${c.earns?` · ${ic(c.earns==="badge"?"badge":"cert")} ${c.earns}`:""}${c.seen?` · <span class="ok" title="Listed on TXST's Coursera page">${ic("check")} on TXST's list</span>`:""}`;
+}
+function whyLine(c){
+  return `${ic("bulb")} Grows your <b>${esc(SKILLS[c.weakest].name)}</b>${c.hits.length?" · you asked for this":""}`;
+}
+const openWord = c => c.src==="coursera" ? "Open on Coursera" : "See TXST page";
+
+/* the #1 pick: one big card, one big button. The whole card is a real link to the course page. */
+function topCard(c){
+  const col = SKILL_COLOR[c.weakest];
+  return `<a class="x-pick x-top1" href="${c.url}" target="_blank" rel="noopener" style="--c:${col[0]};--soft:${col[1]}">
+    <div class="x-art">${pic(c.pic)}</div>
+    <div class="x-t1">
+      <span class="x-ribbon">★ Your #1 pick</span>
       <h3>${esc(c.name)}</h3>
-      <div class="byline">${esc(c.by)}${c.seen?' <span class="ok" title="Listed on TXST\'s Coursera page">✓ TXST</span>':""} · ⏱️ ${hrsText(c)}</div>
-      <div class="boosts">${tiles}</div>
+      <p class="x-meta">${metaLine(c)}</p>
+      <p class="x-why">${whyLine(c)}</p>
+      <span class="x-big">${openWord(c)} ↗</span>
     </div>
-    <div class="cta"><span class="go">${c.src==="coursera"?"Open on Coursera":"Open TXST page"} ↗</span>${earnIcon?`<span class="earnic" title="${EARN[c.earns].slice(3)}" aria-label="${EARN[c.earns].slice(3)}">${earnIcon}</span>`:""}</div>
+  </a>`;
+}
+/* every other pick: one simple row */
+function card(c){
+  const col = SKILL_COLOR[c.weakest];
+  return `<a class="x-pick x-row" href="${c.url}" target="_blank" rel="noopener" style="--c:${col[0]};--soft:${col[1]}">
+    <span class="x-thumb">${pic(c.pic)}</span>
+    <span><h3>${esc(c.name)}</h3><p class="x-meta">${metaLine(c)}</p><p class="x-why">${whyLine(c)}</p></span>
+    <span class="x-open">Open ↗</span>
   </a>`;
 }
 
@@ -1230,67 +1526,61 @@ function results(){
     "🌳 You already collect these. Aim your next one at a growth area, not a strength."
   ][state.certs];
 
-  const chart = order.map(s=>{
-    const cls = sc[s]>=70?"high":sc[s]<45?"low":"";
-    const word = sc[s]>=70?"💪 Strength":sc[s]<45?"🌱 Could work on":"👍 Solid";
-    return `<div class="vcol">
-      <div class="vtrack ${cls}"><i data-h="${Math.max(sc[s],2)}"></i><b data-h="${sc[s]}" class="${sc[s]>=85?"inside":""}">${ten(sc[s])}</b></div>
-      <div class="vname"><span class="ve">${SKILLS[s].e}</span><span class="long">${SKILLS[s].name}</span><span class="short">${SKILLS[s].short}</span></div>
-      <div class="vword">${word}</div></div>`;
+  const chart = sorted.map(s=>{
+    const cls = sc[s]>=70?"hi":sc[s]<45?"lo":"";
+    const word = sc[s]>=70?"Strong":sc[s]<45?"Grow this":"Solid";
+    return `<div class="x-sk ${cls}" style="--c:${SKILL_COLOR[s][0]}"><span class="x-skn">${SKILLS[s].e}<span>${esc(SKILLS[s].name)}</span></span>
+      <div class="x-skbar"><i data-w="${Math.max(sc[s],4)}"></i></div><b>${ten(sc[s])}</b><span class="x-skw">${word}</span></div>`;
   }).join("");
 
-  const medals = ["🥇","🥈","🥉","4","5","6"];
-  const gapHtml = gaps.length ? `<div class="card">
-      <h2>🤷 What we couldn't match</h2>
-      <p class="muted">You asked for these, but nothing on our list covers them yet.</p>
-      ${gaps.map(g=>`<a class="gap" style="display:block;text-decoration:none;color:inherit;font-weight:400" href="${CS(g.label.replace(/^\S+\s/,""))}" target="_blank" rel="noopener"><b>${esc(g.label)}</b> — not on our list. Tap to search Coursera for it ↗</a>`).join("")}
-      <p class="small muted" style="margin-top:12px">Every "no match" is a signal: students want this, and nobody is pointing them to it yet.</p>
-    </div>` : "";
+  const loginUrl = LOGIN[state.role] || LOGIN.student;
+  const more = best.slice(1,3), rest = best.slice(3);
 
-  app.innerHTML = `<div class="results">
-    <div class="savehint"><button class="savebtn" id="tosave" type="button">💾 Save your results <span class="down">↓</span></button></div>
-    ${certbar()}
+  app.innerHTML = `<div class="x-wrap x-res">
+    <div class="x-sign">${ic("spark")} Your match is in</div>
+    ${best.length?topCard(best[0]):""}
 
-    <div class="card">
-      <h2>🎉 Your skills</h2>
-      <div class="vchart">${chart}</div>
-      <p class="small muted" style="margin:10px 0 0;text-align:center">Scores are out of 10.</p>
-    </div>
+    <div class="x-login"><span class="k">${ic("key")}</span>
+      <p><b>First time on Coursera?</b> Sign in with your Texas State account first. That is what makes it free.</p>
+      <a href="${loginUrl}" target="_blank" rel="noopener">Sign in free ↗</a></div>
 
-    <div class="card">
-      <h2>🎯 Courses that fit you best</h2>
-      <div class="picks">${best.map((c,x)=>card(c,x,sc,medals[x])).join("")}</div>
-    </div>
+    ${more.length?`<h2 class="x-h2">More good fits</h2>
+    <div class="x-rows">${more.map(c=>card(c)).join("")}</div>`:""}
+    ${rest.length?`<details class="x-more"><summary>Show ${rest.length} more ↓</summary>
+      <div class="x-rows">${rest.map(c=>card(c)).join("")}</div></details>`:""}
 
-    <div class="card">
-      <h2>🏫 On campus at TXST</h2>
-      <div class="picks">${local.map((c,x)=>card(c,x,sc,"📍")).join("")}</div>
-      <div style="margin-top:18px">${browseAll()}</div>
-    </div>
-    ${gaps.length?`<div class="card"><h2>🤷 Not on our list yet</h2>
-      <div class="gapbtns">${gaps.map(g=>`<a class="btn ghost" href="${CS(g.label.replace(/^\S+\s/,""))}" target="_blank" rel="noopener">${esc(g.label)} 🔎</a>`).join("")}</div></div>`:""}
-    <div class="card savecard" id="save">
-      <h2>💾 Save your results</h2>
+    ${local.length?`<h2 class="x-h2">${ic("campus")} In person on campus</h2>
+    <div class="x-rows">${local.map(c=>card(c)).join("")}</div>`:""}
+    <div style="text-align:center"><button class="x-link" type="button" data-goall>Browse all ${CATALOG.length} courses →</button></div>
+
+    <h2 class="x-h2">Your skills</h2>
+    <div class="x-box">${chart}
+      <p class="small muted" style="margin:10px 0 0">Out of 10, from your answers. Your picks aim at the lower ones.</p></div>
+
+    ${gaps.length?`<h2 class="x-h2">Not on our list yet</h2>
+      <div class="x-gaps">${gaps.map(g=>`<a class="btn ghost" href="${CS(g.label.replace(/^\S+\s/,""))}" target="_blank" rel="noopener">${esc(noEmoji(g.label))} ${ic("search")}</a>`).join("")}</div>`:""}
+
+    <h2 class="x-h2">Keep your list</h2>
+    <div class="x-box savecard" id="save">
       <div class="savegrid">
-        <button class="savebig" id="pdf" type="button"><span class="se">📄</span><b>Download PDF</b><small>Your skills + courses, with links you can tap</small></button>
-        <button class="savebig" id="copy" type="button"><span class="se">📋</span><b>Copy with links</b><small>Paste it in your notes or a text</small></button>
+        <button class="savebig" id="pdf" type="button"><span class="se">${ic("doc")}</span><b>Download PDF</b><small>Your courses, with links you can tap</small></button>
+        <button class="savebig" id="copy" type="button"><span class="se">${ic("copy")}</span><b>Copy with links</b><small>Paste it in your notes or a text</small></button>
       </div>
-      <div class="acts" style="margin-top:14px">
-      <button class="btn ghost" id="edit">✏️ Edit answers</button>
-      <button class="btn ghost" id="again">🔄 Restart</button><span class="toast" id="toast"></span></div>
-      <details>
+      <div class="x-acts">
+      <button class="btn ghost" id="edit">${ic("edit")} Change answers</button>
+      <button class="btn ghost" id="again">${ic("redo")} Start over</button><span class="toast" id="toast"></span></div>
+      <details class="staff">
         <summary>For program staff</summary>
         <p class="small" style="margin-top:8px">Texas State already pays for Coursera, but people have to go looking and guess which of thousands of courses fits. This tool flips that: a short self-check scores six skill areas, then points each person to the specific courses that fill their gap. It gives learners a personal reason to log in and enroll.</p>
         <p class="small">It also shows demand. Each interest with no matching course is flagged, so collected at scale this becomes a list of what to add or promote next.</p>
-        <p class="small muted">Scores are self-reported: two questions per skill, averaged and shown on a 1–10 scale. The "+" number on each card is a simple estimate (up to +2.3 for a course's main skill, +1.4 for others), not a measured result. Hours are rough estimates too; check each course page. Courses marked ✓ TXST were listed on TXST's Coursera page; the rest are on Coursera and should be checked against TXST's free catalog. 📜 = earns a certificate, 🏅 = earns a badge.</p>
+        <p class="small muted">Scores are self-reported: two questions per skill, averaged and shown on a 1–10 scale. Picks are ranked toward a person's lower-scoring skills and the interests they tapped. Hours are rough estimates; check each course page. Courses marked "on TXST's list" were listed on TXST's Coursera page; the rest are on Coursera and should be checked against TXST's free catalog.</p>
       </details>
     </div>
   </div>`;
 
-  // animations: bars grow upward, confetti falls
+  // the skill bars fill in, confetti falls
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    app.querySelectorAll(".vtrack i").forEach(b=>b.style.height=b.dataset.h+"%");
-    app.querySelectorAll(".vtrack b").forEach(b=>{ const v=+b.dataset.h; b.style.bottom = v>=85 ? `calc(${v}% - 30px)` : `calc(${v}% + 6px)`; });
+    app.querySelectorAll(".x-skbar i").forEach(b=>b.style.width=b.dataset.w+"%");
   }));
   confetti();
 
@@ -1311,19 +1601,14 @@ function results(){
       if(window.claude && window.claude.use){                       // inside Claude: ask the viewer to save
         const dl = await window.claude.use("downloads");
         if(!dl){ t.textContent = "Can't save a file in this view."; }
-        else { await dl.save({filename:name, data:doc.output("blob")}); t.textContent = "Saved! ✅"; }
-      } else { doc.save(name); t.textContent = "Saved! ✅"; }          // normal website (GitHub Pages)
+        else { await dl.save({filename:name, data:doc.output("blob")}); t.textContent = "Saved!"; }
+      } else { doc.save(name); t.textContent = "Saved!"; }          // normal website (GitHub Pages)
     }catch(e){ t.textContent = e && e.code==="declined" ? "" : "Couldn't make the PDF. Try again."; }
     btn.disabled = false;
   };
   document.getElementById("edit").onclick = ()=>go("quiz",0);
   document.getElementById("again").onclick = ()=>{
     state.answers.fill(null); state.role=null; state.certs=null; state.interests.clear(); state.i=0; clearProgress(); go("home");
-  };
-  document.getElementById("tosave").onclick = ()=>{
-    const box = document.getElementById("save");
-    box.scrollIntoView({behavior:"smooth", block:"center"});
-    box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash");
   };
   document.getElementById("copy").onclick = async ()=>{
     track("copy");
@@ -1333,7 +1618,7 @@ function results(){
       + `\n\nTexas State in person:\n` + local.map(c=>`- ${c.name} (${c.by})\n  ${c.url}`).join("\n")
       + (gaps.length?`\n\nNo match found for: ${gaps.map(g=>g.label).join("; ")}`:"");
     const t = document.getElementById("toast");
-    try{ await navigator.clipboard.writeText(text); t.textContent="Copied! ✅"; }
+    try{ await navigator.clipboard.writeText(text); t.textContent="Copied!"; }
     catch(e){ t.textContent="Couldn't copy — select the text instead."; }
   };
 }
@@ -1420,37 +1705,37 @@ function allPage(){
   const body = groups.map(g=>`<tr class="grp"><td colspan="${cols.length+2}">${esc(g.grp)}</td></tr>`
     + g.items.map(c=>`<tr>
         <td><div class="crow">
-          <a class="thumb" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${SKILL_COLOR[c.builds[0]][0]};--soft:${SKILL_COLOR[c.builds[0]][1]}">${pic(c.pic)}${{badge:'<span class="tbadge">🏅</span>',certificate:'<span class="tbadge">📜</span>'}[c.earns]||""}</a>
+          <a class="thumb" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${SKILL_COLOR[c.builds[0]][0]};--soft:${SKILL_COLOR[c.builds[0]][1]}">${pic(c.pic)}${c.earns?'<span class="tbadge">'+ic(c.earns==="badge"?"badge":"cert")+'</span>':""}</a>
           <div class="ctext">
-            <a class="cname" href="${c.url}" target="_blank" rel="noopener"><span class="cart">${c.art||""} </span>${esc(c.name)} ↗</a>
-            <span class="sub">${esc(c.by)} · ⏱️ ${hrsText(c)}${c.who==="staff"?" · faculty & staff":c.who==="student"?" · students":""}${c.seen?" · ✓ TXST":""}</span>
+            <a class="cname" href="${c.url}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>
+            <span class="sub">${esc(c.by)} · ${ic("clock")} ${hrsText(c)}${c.who==="staff"?" · faculty & staff":c.who==="student"?" · students":""}${c.seen?" · ✓ TXST":""}</span>
             <span class="mskills">${c.builds.map((s,i)=>`<span class="${i?"":"main"}">${SKILLS[s].e} ${SKILLS[s].short}</span>`).join("")}</span>
           </div></div></td>
-        ${cols.map(s=>`<td>${c.builds[0]===s?'<span class="star" title="Main skill">⭐</span>':c.builds.includes(s)?'<span class="star s" title="Bonus skill">⭐</span>':""}</td>`).join("")}
-        <td class="earnc" title="${EARN[c.earns]?EARN[c.earns].slice(3):"No credential"}">${{badge:"🏅",certificate:"📜"}[c.earns]||"—"}</td></tr>`).join("")).join("");
+        ${cols.map(s=>`<td>${c.builds[0]===s?'<span class="star" title="Main skill">'+STAR+'</span>':c.builds.includes(s)?'<span class="star s" title="Bonus skill">'+STAR+'</span>':""}</td>`).join("")}
+        <td class="earnc" title="${EARN[c.earns]?EARN[c.earns].slice(3):"No credential"}">${c.earns?ic(c.earns==="badge"?"badge":"cert"):"—"}</td></tr>`).join("")).join("");
   const view = curView();
   app.innerHTML = `<div class="card allp ${view==="table"?"tableview":""}">
-    <div class="allhead"><h2>🗂️ All courses</h2>
+    <div class="allhead"><h2>${ic("list")} All courses</h2>
       <div class="viewtog" role="group" aria-label="View">
-        <button type="button" data-view="list" class="${view==="list"?"on":""}">📋 List</button>
-        <button type="button" data-view="table" class="${view==="table"?"on":""}">⭐ Table</button>
+        <button type="button" data-view="list" class="${view==="list"?"on":""}">${ic("list")} List</button>
+        <button type="button" data-view="table" class="${view==="table"?"on":""}">${STAR} Table</button>
       </div></div>
     <div class="filters">
-      ${dd("topic","✨","Topic",INTERESTS.filter(t=>CATALOG.some(c=>c.tags.includes(t.id))).map(t=>[t.id,t.label]))}
-      ${dd("skill","💪","Skill",cols.map(s=>[s,SKILLS[s].e+" "+SKILLS[s].name]))}
-      ${dd("earns","🎁","Earn",[["certificate","📜 Certificate"],["badge","🏅 Badge"],["none","— Nothing"]])}
-      ${dd("time","⏱️","Time",HOURS.map(b=>[b[0],b[1]]))}
-      ${dd("where","📍","Where",[["online","💻 Online (Coursera)"],["campus","🏫 In person (San Marcos)"]])}
+      ${dd("topic",ic("spark"),"Topic",INTERESTS.filter(t=>CATALOG.some(c=>c.tags.includes(t.id))).map(t=>[t.id,noEmoji(t.label)]))}
+      ${dd("skill",ic("trophy"),"Skill",cols.map(s=>[s,SKILLS[s].name]))}
+      ${dd("earns",ic("gift"),"Earn",[["certificate","Certificate"],["badge","Badge"],["none","Nothing"]])}
+      ${dd("time",ic("clock"),"Time",HOURS.map(b=>[b[0],b[1]]))}
+      ${dd("where",ic("pin"),"Where",[["online","Online (Coursera)"],["campus","In person (San Marcos)"]])}
     </div>
     <div class="fhint">Filters: tap a box to choose <span class="fv"></span></div>
-    ${view==="list"?'<div class="turnhint">🔄 Turn your phone sideways (or tap ⭐ Table) to see what each course builds.</div>':'<div class="turnhint">👉 Swipe the table sideways. ⭐ = main skill it builds, small ⭐ = bonus skill.</div>'}
+    ${view==="list"?'<div class="turnhint">Turn your phone sideways (or tap Table) to see what each course builds.</div>':'<div class="turnhint">Swipe the table sideways. Big star = main skill it builds, small star = bonus skill.</div>'}
     <div class="fmeta"><span class="fcount">${shown.length} of ${CATALOG.length} courses</span>
-      ${anyOn?'<button class="fclear" id="fclear">✖ Clear filters</button>':""}</div>
-    <div class="legend"><span><span class="star">⭐</span> Main skill</span><span><span class="star s">⭐</span> Bonus skill</span><span>📜 Certificate</span><span>🏅 Badge</span></div>
+      ${anyOn?'<button class="fclear" id="fclear">× Clear filters</button>':""}</div>
+    <div class="legend"><span><span class="star">${STAR}</span> Main skill</span><span><span class="star s">${STAR}</span> Bonus skill</span><span>${ic("cert")} Certificate</span><span>${ic("badge")} Badge</span></div>
     ${shown.length ? `<div class="tablewrap"><table class="grid">
-      <thead><tr><th>Course</th>${cols.map(s=>`<th><span class="the">${SKILLS[s].e}</span><span class="long">${SKILLS[s].name}</span><span class="short">${SKILLS[s].short}</span></th>`).join("")}<th><span class="the">🎁</span>You earn</th></tr></thead>
-      <tbody>${body}</tbody></table></div>` : `<div class="empty">🤷 Nothing matches. Try clearing a filter.</div>`}
-    <p style="margin-top:18px"><button class="btn" id="tomatch">🎯 My match</button></p>
+      <thead><tr><th>Course</th>${cols.map(s=>`<th><span class="the">${SKILLS[s].e}</span><span class="long">${SKILLS[s].name}</span><span class="short">${SKILLS[s].short}</span></th>`).join("")}<th><span class="the">${ic("gift")}</span>You earn</th></tr></thead>
+      <tbody>${body}</tbody></table></div>` : `<div class="empty">Nothing matches. Try clearing a filter.</div>`}
+    <p style="margin-top:18px"><button class="btn" id="tomatch">${ic("target")} My match</button></p>
   </div>`;
   app.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{ viewChoice=b.dataset.view; allPage(); });
   app.querySelectorAll("input[data-f]").forEach(x=>x.onchange=()=>{
@@ -1471,7 +1756,7 @@ function allPage(){
 }
 /* count which courses people open (anonymous) */
 document.addEventListener("click", e=>{
-  const a = e.target.closest && e.target.closest("a.pick, .grid a.cname, .grid a.thumb");
+  const a = e.target.closest && e.target.closest("a.x-pick, a.pick, .grid a.cname, .grid a.thumb");
   if(!a) return;
   const name = (a.querySelector("h3")||a.querySelector(".ctext .cname")||a).textContent || "";
   const row = a.closest("tr"), n2 = row && row.querySelector(".cname");
@@ -1499,6 +1784,14 @@ window.addEventListener("hashchange",()=>{
   const p = location.hash==="#all-credentials" ? "all" : "survey";
   if(p!==state.page){ state.page=p; render(true); }
 });
+document.querySelectorAll("[data-ic]").forEach(e=>{ e.innerHTML = ic(e.dataset.ic); });
+/* the small "look" picker in the footer; the choice is remembered in this browser */
+(function(){
+  const root = document.documentElement, bs = document.querySelectorAll("#themes [data-t]");
+  const show = () => bs.forEach(b=>b.classList.toggle("on", b.dataset.t===root.dataset.theme));
+  bs.forEach(b=>b.onclick=()=>{ root.dataset.theme=b.dataset.t; try{ localStorage.setItem("bcm-theme", b.dataset.t); }catch(e){} show(); });
+  show();
+})();
 if(location.hash==="#all-credentials") state.page="all";
 loadProgress();
 /* tapping the name at the top goes back to the start page */
@@ -1506,7 +1799,7 @@ document.querySelector(".brand").onclick = ()=>{ if(state.page!=="survey") setPa
 
 function confetti(){
   if(window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  const colors=["#6b1a1f","#e8b44c","#f7c5c5","#3b8a64","#ffd9a8"];
+  const cs=getComputedStyle(document.documentElement), colors=["--maroon","--gold","--hot","--shadow","--ink"].map(v=>cs.getPropertyValue(v).trim()||"#6b1a1f");
   for(let k=0;k<60;k++){
     const c=document.createElement("span");
     c.className="confetti";
