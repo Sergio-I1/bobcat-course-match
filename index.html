@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f2e6">
-<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("bcm-theme")||"varsity"}catch(e){document.documentElement.dataset.theme="varsity"}</script>
+<script>try{document.documentElement.dataset.theme=new URLSearchParams(location.search).get("theme")||localStorage.getItem("bcm-theme")||"varsity";if(document.documentElement.dataset.theme==="press")document.documentElement.dataset.theme="varsity"}catch(e){document.documentElement.dataset.theme="varsity"}</script>
 <title>Bobcat Course Match</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Barlow+Condensed:wght@700;800&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
@@ -12,7 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;700;800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Source+Serif+4:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --maroon:#6b1a1f; --maroon-2:#8a2a30; --gold:#e8b44c; --gold-soft:#fdf1d6; --pink:#fbe3e1;
@@ -709,7 +708,7 @@
     --sh-panel:8px 8px 0 var(--shadow);--sh-item:4px 4px 0 var(--shadow);--sh-btn:5px 5px 0 var(--ink);--sh-s:3px 3px 0 var(--ink);
     --f-head:Graduate;--f-body:Barlow;--f-script:Graduate;--em-style:normal;--em-upper:uppercase;--em-color:var(--maroon);--em-size:1em;
     --hw:400;--hw2:400;--upper:uppercase;--track:.03em;--h1:clamp(32px,6.4vw,60px);
-    --page:repeating-linear-gradient(-45deg,#f7f2e6 0 22px,#f0e7d2 22px 44px)}
+    --page:radial-gradient(60vw 60vh at 0% 0%,#f4cf7e 0,transparent 70%) fixed,radial-gradient(60vw 65vh at 100% 12%,#dba39c 0,transparent 70%) fixed,radial-gradient(70vw 60vh at 85% 100%,#efc06a 0,transparent 70%) fixed,radial-gradient(60vw 60vh at 5% 100%,#e2b3a6 0,transparent 70%) fixed,#f8efdc}
   html[data-theme="varsity"] .x-h1{text-shadow:3px 3px 0 var(--gold);line-height:1.08}
   html[data-theme="varsity"] :is(.x-qt,.x-row h3){font-family:var(--f-body),sans-serif;font-weight:800!important;text-transform:none;letter-spacing:0}
   /* 2 — Blueprint: engineer's drawing paper, grid lines, typewriter text */
@@ -733,15 +732,8 @@
     --f-head:Oswald;--f-body:"Source Sans 3";--f-script:Oswald;--em-style:normal;--em-upper:uppercase;--em-size:1em;
     --hw:700;--hw2:600;--upper:uppercase;--track:.04em;--h1:clamp(42px,8.2vw,74px);
     --page:radial-gradient(900px 420px at 12% -5%,#e2dbc0 0,transparent 62%),radial-gradient(800px 500px at 100% 100%,#dfe3c8 0,transparent 60%),#f1ecdc}
-  /* 5 — Press: black and white like a newspaper, serif type, one red */
-  html[data-theme="press"]{--ink:#161616;--maroon:#161616;--hot:#b3261e;--blush:#f1eee8;--shadow:#161616;--line:#d9d5cc;--bg:#fbfaf6;--gold:#f3e7b3;--gold-soft:#f4f1ea;
-    --pink:#f1eee8;--muted:#5c5a55;--edge:#161616;--bw:1.5px;--r:0px;--r-s:0px;--r-btn:0px;--onfill:#f3e7b3;
-    --sh-panel:none;--sh-item:none;--sh-btn:none;--sh-s:none;
-    --f-head:"DM Serif Display";--f-body:"Source Serif 4";--f-script:"DM Serif Display";--em-style:italic;--em-size:1em;
-    --hw:400;--hw2:400;--upper:none;--track:0;--h1:clamp(42px,8.4vw,80px);--page:#fbfaf6}
-  html[data-theme="press"] :is(.x-home,.x-quiz.stage,.x-top1,.x-box){border-top-width:6px;border-top-style:double}
-  html[data-theme="press"] body{font-size:17px}
-  html:is([data-theme="varsity"],[data-theme="press"]) :is(h1,h2,h3,.brand,.savebig b,.navb){font-weight:400!important}
+  html[data-theme="varsity"] :is(h1,h2,h3,.brand,.savebig b,.navb){font-weight:400!important}
+  html[data-theme="varsity"] #app :is(.x-qt,.x-row h3){font-weight:800!important}
   .sc-h{display:none}
   html:is([data-theme="blush"],[data-theme="boutique"]) .sc-h{display:inline}
   html:is([data-theme="blush"],[data-theme="boutique"]) .sc-m{display:none}
@@ -805,7 +797,7 @@
   .x-prog{flex:1;min-width:0}
   .x-prog span{display:block;font-family:var(--f-head),sans-serif;font-weight:var(--hw2);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
   .x-bar{height:16px;border:var(--bw) solid var(--edge);border-radius:99px;background:var(--blush);overflow:hidden}
-  .x-bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--hot) 0 10px,color-mix(in srgb,var(--hot) 78%,#fff) 10px 20px);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
+  .x-bar i{display:block;height:100%;background:var(--hot);transition:width .45s cubic-bezier(.3,1.3,.5,1)}
   .x-kick{display:inline-flex;align-items:center;gap:8px;background:var(--blush);border-radius:99px;padding:5px 14px;font-weight:800;font-size:15px;color:var(--maroon)}
   .x-kick .ic{font-size:1.3em}
   .x-qt{font-family:var(--f-head),sans-serif;font-size:clamp(25px,4.6vw,38px);line-height:1.12;font-weight:var(--hw2);color:var(--ink);margin:14px 0 6px;letter-spacing:-.01em}
@@ -882,6 +874,20 @@
   .x-res details.staff summary{cursor:pointer;font-weight:800;color:var(--muted)}
   .x-gaps{display:flex;gap:10px;flex-wrap:wrap}
 
+  /* ----- tap a course: big picture card ----- */
+  .x-pop{width:min(720px,calc(100vw - 28px));max-height:calc(100dvh - 28px);padding:0;border:0;background:none;color:var(--ink);overflow:auto;margin:auto}
+  .x-pop::backdrop{background:rgba(20,14,12,.55)}
+  .x-pop[open]{animation:xpop .18s ease-out}
+  @keyframes xpop{from{transform:scale(.95);opacity:0}}
+  .x-popin{position:relative;background:var(--panel);border:var(--bw) solid var(--edge);border-radius:var(--r);overflow:hidden}
+  .x-popin .x-art{border-right:0;border-bottom:var(--bw) solid var(--edge);padding:20px}
+  .x-popin .x-art svg{max-width:230px}
+  .x-popin h3{font-family:var(--f-head),sans-serif;font-size:clamp(23px,4.4vw,32px);line-height:1.12;margin:0 0 8px}
+  .x-popin .x-what{font-size:17px;font-weight:600;margin:12px 0}
+  .x-popin .x-big{width:100%;box-sizing:border-box;font-size:20px;min-height:62px;padding:0 16px;box-shadow:none}
+  .x-popin .x-note{font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 0;text-align:center}
+  .x-close{position:absolute;top:12px;right:12px;z-index:1;width:46px;height:46px;border:var(--bw) solid var(--edge);border-radius:var(--r-s);background:var(--panel);color:var(--ink);font-family:Arial,sans-serif;font-size:28px;font-weight:700;line-height:1;cursor:pointer}
+
   @media (max-width:700px){
     header{padding:12px 14px 4px;justify-content:center}
     main{padding-left:14px;padding-right:14px}
@@ -891,6 +897,7 @@
     .x-home .x-sign{font-size:11px;max-width:calc(100% - 100px)}
     .x-sub{font-size:17px}
     .x-big{width:100%;min-height:66px;font-size:21px;padding:0 16px}
+    .x-top1 .x-big,.x-popin .x-big{font-size:17px;padding:0 10px;gap:8px;letter-spacing:0}
     .x-quiz.stage{padding:16px 16px 22px}
     .x-top{margin-bottom:18px;gap:10px}
     .x-back{width:44px;height:44px}
@@ -931,8 +938,8 @@
 </header>
 
 <main id="app"></main>
-<footer>Student prototype · course list from public Coursera and Texas State pages, Nov 2026
-  <div class="x-themes" id="themes"><span>Look:</span><button type="button" data-t="varsity">Varsity</button><button type="button" data-t="blueprint">Blueprint</button><button type="button" data-t="clean">Clean</button><button type="button" data-t="trail">Trail</button><button type="button" data-t="press">Press</button><button type="button" data-t="workshop">Workshop</button><button type="button" data-t="classic">Classic</button><button type="button" data-t="blush">Blush</button><button type="button" data-t="boutique">Boutique</button></div>
+<footer>Student prototype · course list from Texas State's Coursera catalog and public pages, Dec 2026
+  <div class="x-themes" id="themes"><span>Look:</span><button type="button" data-t="varsity">Varsity</button><button type="button" data-t="blueprint">Blueprint</button><button type="button" data-t="clean">Clean</button><button type="button" data-t="trail">Trail</button><button type="button" data-t="workshop">Workshop</button><button type="button" data-t="classic">Classic</button><button type="button" data-t="blush">Blush</button><button type="button" data-t="boutique">Boutique</button></div>
 </footer>
 
 <script>
@@ -1058,9 +1065,12 @@ const INTERESTS = [
       The FIRST skill in builds is its main skill (bigger growth, big star).
    ============================================================ */
 const LIB = "https://www.library.txst.edu/services/technology/micro-credentialing-program.html";
-/* Coursera links: a direct course link when we know it, otherwise a Coursera search for the name */
-const CS = n => "https://www.coursera.org/search?query=" + encodeURIComponent(n);
-const CL = slug => "https://www.coursera.org/learn/" + slug;
+/* Coursera links ALWAYS go through Texas State's own Coursera (organizations/txst), which signs people in
+   with their school account. Never link to plain coursera.org/learn/...: that page asks people to pay.
+   Before adding a course, open its Texas State page while signed in: a covered course says "Enroll",
+   one that is not covered says "Enroll for free ... 7-day free trial". */
+const TX = path => "https://www.coursera.org/organizations/txst/" + path + "?authProvider=txst";
+const CS = n => TX("search") + "&query=" + encodeURIComponent(n);
 /* TXST's free Coursera login pages (from txst.edu/microcredentials) */
 const LOGIN = {
   student:"https://coursera.org/programs/career-academy-for-students-ub3f5?attemptSSOLogin=true",
@@ -1075,69 +1085,69 @@ const PC="Professional Certificate", CO="Course", GP="Guided Project";
 const CATALOG = [
   // ---------- Coursera: career certificates ----------
   {src:"coursera", grp:G1, name:"Google Project Management", hrs:120, pic:"checklist", by:"Google", type:PC, seen:true, art:"📋✅", earns:"certificate", who:"all",
-   builds:["plan","lead","team"], tags:["pm"], what:"Plan, run, and finish projects with a team."},
+   builds:["plan","lead","team"], tags:["pm"], url:TX("professional-certificates/google-project-management"), what:"Plan, run, and finish projects with a team."},
   {src:"coursera", grp:G1, name:"Google Data Analytics", hrs:120, pic:"chart", by:"Google", type:PC, art:"📊🔎", earns:"certificate", who:"all",
-   builds:["data"], tags:["datasci","excel"], what:"Clean, analyze, and chart data to answer real questions."},
+   builds:["data"], tags:["datasci","excel"], url:TX("professional-certificates/google-data-analytics"), what:"Clean, analyze, and chart data to answer real questions."},
   {src:"coursera", grp:G1, name:"IBM Data Science", hrs:120, pic:"trend", by:"IBM", type:PC, art:"🐍📈", earns:"certificate", who:"all",
-   builds:["data"], tags:["datasci","code"], what:"Python, SQL, and machine learning basics."},
+   builds:["data"], tags:["datasci","code"], url:TX("professional-certificates/ibm-data-science"), what:"Python, SQL, and machine learning basics."},
   {src:"coursera", grp:G1, name:"Google UX Design", hrs:120, pic:"phone", by:"Google", type:PC, art:"🎨📱", earns:"certificate", who:"all",
-   builds:["make","comm"], tags:["design"], what:"Design apps and websites people can actually use."},
+   builds:["make","comm"], tags:["design"], url:TX("professional-certificates/google-ux-design"), what:"Design apps and websites people can actually use."},
   {src:"coursera", grp:G1, name:"Google Cybersecurity", hrs:120, pic:"shield", by:"Google", type:PC, art:"🔐🛡️", earns:"certificate", who:"all",
-   builds:["data"], tags:["security","code"], what:"Protect networks, devices, and data from attacks."},
+   builds:["data"], tags:["security","code"], url:TX("professional-certificates/google-cybersecurity"), what:"Protect networks, devices, and data from attacks."},
   {src:"coursera", grp:G1, name:"Google IT Support", hrs:120, pic:"laptop", by:"Google", type:PC, art:"🖥️🔧", earns:"certificate", who:"all",
-   builds:["data","plan"], tags:["code"], what:"Troubleshooting, networking, and operating systems."},
+   builds:["data","plan"], tags:["code"], url:TX("professional-certificates/google-it-support"), what:"Troubleshooting, networking, and operating systems."},
   {src:"coursera", grp:G1, name:"Google Digital Marketing & E-commerce", hrs:120, pic:"megaphone", by:"Google", type:PC, art:"📣🛒", earns:"certificate", who:"all",
-   builds:["comm","data"], tags:["marketing"], what:"Reach an audience online and measure what works."},
+   builds:["comm","data"], tags:["marketing"], url:TX("professional-certificates/google-digital-marketing-ecommerce"), what:"Reach an audience online and measure what works."},
   {src:"coursera", grp:G1, name:"HRCI Human Resource Associate", hrs:60, pic:"idcard", by:"HRCI", type:PC, seen:true, art:"🧑‍💼🤝", earns:"certificate", who:"all",
-   builds:["team","plan","comm"], tags:["business"], what:"The basics of hiring, supporting, and managing people at work."},
+   builds:["team","plan","comm"], tags:["business"], url:TX("professional-certificates/hrci-human-resource-associate"), what:"The basics of hiring, supporting, and managing people at work."},
   {src:"coursera", grp:G1, name:"Unilever Supply Chain Data Analyst", hrs:60, pic:"truck", by:"Unilever", type:PC, seen:true, art:"🚚📦", earns:"certificate", who:"all",
-   builds:["data","plan"], tags:["business","datasci"], what:"Use data to keep products moving from factory to shelf."},
+   builds:["data","plan"], tags:["business","datasci"], url:TX("professional-certificates/unilever-supply-chain-data-analyst"), what:"Use data to keep products moving from factory to shelf."},
 
   // ---------- Coursera: electronics & hardware ----------
   {src:"coursera", grp:G2, name:"Mastering KiCAD: Open-Source PCB Design for Beginners", hrs:3, pic:"pcb", by:"Starweaver", type:CO, art:"🔌🔧", earns:"certificate", who:"all",
-   builds:["make"], tags:["electronics"], url:CL("mastering-kicad-open-source-pcb-design-for-beginners"),
+   builds:["make"], tags:["electronics"], url:TX("learn/mastering-kicad-open-source-pcb-design-for-beginners"),
    what:"Design a real circuit board step by step in free KiCAD software."},
   {src:"coursera", grp:G2, name:"From Schematic to PCB: Layout Fundamentals", hrs:4, pic:"schematic", by:"Starweaver", type:CO, art:"📐🔌", earns:"certificate", who:"all",
-   builds:["make","plan"], tags:["electronics"], url:CL("from-schematic-to-pcb-layout-fundamentals"),
+   builds:["make","plan"], tags:["electronics"], url:TX("learn/from-schematic-to-pcb-layout-fundamentals"),
    what:"Turn a circuit drawing into a board that can actually be manufactured."},
   {src:"coursera", grp:G2, name:"Learn the Art and Science of PCB Design with Eagle", hrs:8, pic:"pcb2", by:"Packt", type:CO, art:"🖥️🔌", earns:"certificate", who:"all",
-   builds:["make"], tags:["electronics"], what:"Beginner-friendly PCB layout using Eagle software."},
-  {src:"coursera", grp:G2, name:"Introduction to Electronics", hrs:45, pic:"bulb", by:"Georgia Tech", type:CO, art:"💡🔋", earns:"certificate", who:"all",
-   builds:["make","data"], tags:["electronics"], what:"Diodes, transistors, and op amps: how the basic parts work."},
-  {src:"coursera", grp:G2, name:"Introduction to FPGA Design for Embedded Systems", hrs:18, pic:"chip", by:"University of Colorado Boulder", type:CO, art:"⚡🧠", earns:"certificate", who:"all",
-   builds:["make","data"], tags:["electronics","code"], url:CL("intro-fpga-design-embedded-systems"),
-   what:"Build digital hardware designs on programmable chips."},
-  {src:"coursera", grp:G2, name:"Introduction to the Internet of Things and Embedded Systems", hrs:11, pic:"wifi", by:"UC Irvine", type:CO, art:"📡🏠", earns:"certificate", who:"all",
-   builds:["make","data"], tags:["electronics","code"], what:"How small connected devices are built and programmed."},
+   builds:["make"], tags:["electronics"], url:TX("learn/packt-learn-the-art-and-science-of-pcb-design-with-eagle-kjin9"), what:"Beginner-friendly PCB layout using Eagle software."},
+  {src:"coursera", grp:G2, name:"The Art of Doing Electronics for Everyone", hrs:20, pic:"bulb", by:"Packt", type:CO, art:"💡🔋", earns:"certificate", who:"all",
+   builds:["make","data"], tags:["electronics"], url:TX("learn/packt-the-art-of-doing-electronics-for-everyone-hulwl"), what:"Beginner electronics: what the basic parts do and how circuits work."},
+  {src:"coursera", grp:G2, name:"Design of Digital Circuits with VHDL Programming", hrs:20, pic:"chip", by:"L&T EduTech", type:CO, art:"⚡🧠", earns:"certificate", who:"all",
+   builds:["make","data"], tags:["electronics","code"],
+   url:TX("learn/design-of-digital-circuits-with-vhdl-programming"), what:"Describe digital hardware in code, the way FPGA and chip designers do."},
+  {src:"coursera", grp:G2, name:"Build Your First Internet of Things (IoT) Application on Arm", hrs:30, pic:"wifi", by:"Arm", type:CO, art:"📡🏠", earns:"certificate", who:"all",
+   builds:["make","data"], tags:["electronics","code"], url:TX("learn/build-your-first-iot-application-on-arm"), what:"Beginner course on building a small connected device."},
 
   // ---------- Coursera: people skills ----------
-  {src:"coursera", grp:G3, name:"Introduction to Public Speaking", hrs:15, pic:"mic", by:"University of Washington", type:CO, art:"🎤✨", earns:"certificate", who:"all",
-   builds:["comm","lead"], tags:["speaking"], url:CL("public-speaking"),
-   what:"Plan and give clear talks, and get past the nerves."},
+  {src:"coursera", grp:G3, name:"Public Speaking Skills for Professional Success", hrs:5, pic:"mic", by:"EDUCBA", type:CO, art:"🎤✨", earns:"certificate", who:"all",
+   builds:["comm","lead"], tags:["speaking"],
+   url:TX("learn/public-speaking-skills-professional-success"), what:"Get past stage fright and give clear, engaging talks."},
   {src:"coursera", grp:G3, name:"Inspiring and Motivating Individuals", hrs:20, pic:"trophy", by:"University of Michigan", type:CO, art:"🙌🔥", earns:"certificate", who:"all",
-   builds:["lead","team"], tags:["pm"], url:CL("motivate-people-teams"),
+   builds:["lead","team"], tags:["pm"], url:TX("learn/motivate-people-teams"),
    what:"Set a vision and goals that get a team moving."},
-  {src:"coursera", grp:G3, name:"Teamwork Skills: Communicating Effectively in Groups", hrs:12, pic:"team", by:"University of Colorado Boulder", type:CO, art:"🤝💬", earns:"certificate", who:"all",
-   builds:["team","comm"], tags:["teamwork"], url:CL("teamwork-skills-effective-communication"),
-   what:"Work better in groups and get better group results."},
-  {src:"coursera", grp:G3, name:"Work Smarter, Not Harder: Time Management for Personal & Professional Productivity", hrs:10, pic:"clock", by:"UC Irvine", type:CO, art:"⏰✅", earns:"certificate", who:"all",
-   builds:["plan"], tags:["time"], what:"Set priorities, plan your week, and stop putting things off."},
+  {src:"coursera", grp:G3, name:"Effective Collaboration & Teamwork Skills for Professionals", hrs:4, pic:"team", by:"LearnKartS", type:CO, art:"🤝💬", earns:"certificate", who:"all",
+   builds:["team","comm"], tags:["teamwork"],
+   url:TX("learn/teamwork-collaboration-skills"), what:"Work better in groups and get better group results."},
+  {src:"coursera", grp:G3, name:"Personal Productivity, Time Management and Prioritization", hrs:5, pic:"clock", by:"Starweaver", type:CO, art:"⏰✅", earns:"certificate", who:"all",
+   builds:["plan"], tags:["time"], url:TX("learn/personal-productivity-time-management-and-prioritization"), what:"Set priorities, plan your week, and stop putting things off."},
   {src:"coursera", grp:G3, name:"Google AI Essentials", hrs:5, pic:"robot", by:"Google", type:CO, art:"🤖💡", earns:"certificate", who:"all",
-   builds:["data","plan"], tags:["ai"], what:"Use AI tools to get everyday work done faster."},
+   builds:["data","plan"], tags:["ai"], url:TX("specializations/ai-essentials-google"), what:"Use AI tools to get everyday work done faster."},
 
   // ---------- Coursera: quick guided projects (all listed on TXST's Coursera page) ----------
   {src:"coursera", grp:G4, name:"Introduction to Project Management", hrs:2, pic:"calendar", by:"Coursera", type:GP, seen:true, art:"🗓️🚀", earns:"certificate", who:"all",
-   builds:["plan"], tags:["pm"], what:"A quick hands-on start to planning a project."},
+   builds:["plan"], tags:["pm"], url:TX("projects/introduction-project-management"), what:"A quick hands-on start to planning a project."},
   {src:"coursera", grp:G4, name:"Excel for Beginners: Introduction to Spreadsheets", hrs:2, pic:"grid", by:"Coursera", type:GP, seen:true, art:"📗🔢", earns:"certificate", who:"all",
-   builds:["data"], tags:["excel"], what:"Learn spreadsheets from zero by building one."},
+   builds:["data"], tags:["excel"], url:TX("projects/excel-for-beginners-introduction-to-spreadsheets"), what:"Learn spreadsheets from zero by building one."},
   {src:"coursera", grp:G4, name:"Data Visualization in Tableau: Create Dashboards and Stories", hrs:2, pic:"dashboard", by:"Coursera", type:GP, seen:true, art:"📊🎨", earns:"certificate", who:"all",
-   builds:["data","comm"], tags:["datasci"], what:"Turn numbers into charts that tell a story."},
+   builds:["data","comm"], tags:["datasci"], url:TX("projects/data-visualization-in-tableau-create-dashboards-and-stories"), what:"Turn numbers into charts that tell a story."},
   {src:"coursera", grp:G4, name:"Aggregate Data in SQL using MySQL Workbench", hrs:2, pic:"database", by:"Coursera", type:GP, seen:true, art:"🗄️🔎", earns:"certificate", who:"all",
-   builds:["data"], tags:["datasci","code"], what:"Practice pulling totals and averages out of a database."},
+   builds:["data"], tags:["datasci","code"], url:TX("projects/aggregate-data-sql-mysql-workbench"), what:"Practice pulling totals and averages out of a database."},
   {src:"coursera", grp:G4, name:"Change Leadership: Strategic Route Analysis with Miro", hrs:2, pic:"route", by:"Coursera", type:GP, seen:true, art:"🧭🗺️", earns:"certificate", who:"all",
-   builds:["lead","plan"], tags:["pm"], what:"Map out how to lead a team through a change."},
+   builds:["lead","plan"], tags:["pm"], url:TX("projects/route-analysis-miro"), what:"Map out how to lead a team through a change."},
   {src:"coursera", grp:G4, name:"Managing Teams Documents and Files", hrs:2, pic:"folder", by:"Coursera", type:GP, seen:true, art:"📁👥", earns:"certificate", who:"all",
-   builds:["team","data"], tags:["teamwork","business"], what:"Keep a team's shared files organized in Microsoft Teams."},
+   builds:["team","data"], tags:["teamwork","business"], url:TX("projects/managing-teams-documents-and-files"), what:"Keep a team's shared files organized in Microsoft Teams."},
 
   // ---------- Texas State, in person ----------
   {src:"txst", grp:G5, name:"Design to Fabrication", hrs:6, pic:"cube", art:"✏️🧊", earns:"badge", by:"Alkek One", type:"Micro-credential badge", who:"all",
@@ -1483,7 +1493,28 @@ function metaLine(c){
 function whyLine(c){
   return `${ic("bulb")} Grows your <b>${esc(SKILLS[c.weakest].name)}</b>${c.hits.length?" · you asked for this":""}`;
 }
-const openWord = c => c.src==="coursera" ? "Open on Coursera" : "See TXST page";
+const openWord = c => c.src==="coursera" ? "Open in TXST Coursera" : "See TXST page";
+/* tapping a course shows this first: its big picture, what it is, and one button */
+const cid = c => CATALOG.findIndex(x=>x.name===c.name);
+function showCourse(i){
+  const c = CATALOG[i], col = SKILL_COLOR[c.builds[0]];
+  let d = document.getElementById("pop");
+  if(!d){
+    d = document.createElement("dialog"); d.id = "pop"; d.className = "x-pop"; d.setAttribute("aria-labelledby","popname"); document.body.appendChild(d);
+    d.addEventListener("click", e=>{ if(e.target===d || e.target.closest(".x-close")) d.close(); });
+  }
+  d.innerHTML = `<div class="x-popin" style="--c:${col[0]};--soft:${col[1]}">
+    <button class="x-close" type="button" aria-label="Close">×</button>
+    <div class="x-art">${pic(c.pic)}</div>
+    <div class="x-t1"><h3 id="popname">${esc(c.name)}</h3>
+      <p class="x-meta">${metaLine(c)}</p>
+      <p class="x-what">${esc(c.what)}</p>
+      <p class="x-why">${ic("bulb")} Grows your <b>${esc(SKILLS[c.builds[0]].name)}</b></p>
+      <a class="x-big x-go" href="${c.url}" target="_blank" rel="noopener" data-name="${esc(c.name)}">${openWord(c)} ↗</a>
+      ${c.src==="coursera"?'<p class="x-note">If it asks you to log in, pick “Log in with Texas State University.” That keeps it free.</p>':""}
+    </div></div>`;
+  d.showModal(); d.scrollTop = 0;
+}
 
 /* the #1 pick: one big card, one big button. The whole card is a real link to the course page. */
 function topCard(c){
@@ -1502,10 +1533,10 @@ function topCard(c){
 /* every other pick: one simple row */
 function card(c){
   const col = SKILL_COLOR[c.weakest];
-  return `<a class="x-pick x-row" href="${c.url}" target="_blank" rel="noopener" style="--c:${col[0]};--soft:${col[1]}">
+  return `<a class="x-pick x-row" data-c="${cid(c)}" href="${c.url}" target="_blank" rel="noopener" style="--c:${col[0]};--soft:${col[1]}">
     <span class="x-thumb">${pic(c.pic)}</span>
     <span><h3>${esc(c.name)}</h3><p class="x-meta">${metaLine(c)}</p><p class="x-why">${whyLine(c)}</p></span>
-    <span class="x-open">Open ↗</span>
+    <span class="x-open">See it</span>
   </a>`;
 }
 
@@ -1573,7 +1604,7 @@ function results(){
         <summary>For program staff</summary>
         <p class="small" style="margin-top:8px">Texas State already pays for Coursera, but people have to go looking and guess which of thousands of courses fits. This tool flips that: a short self-check scores six skill areas, then points each person to the specific courses that fill their gap. It gives learners a personal reason to log in and enroll.</p>
         <p class="small">It also shows demand. Each interest with no matching course is flagged, so collected at scale this becomes a list of what to add or promote next.</p>
-        <p class="small muted">Scores are self-reported: two questions per skill, averaged and shown on a 1–10 scale. Picks are ranked toward a person's lower-scoring skills and the interests they tapped. Hours are rough estimates; check each course page. Courses marked "on TXST's list" were listed on TXST's Coursera page; the rest are on Coursera and should be checked against TXST's free catalog.</p>
+        <p class="small muted">Scores are self-reported: two questions per skill, averaged and shown on a 1–10 scale. Picks are ranked toward a person's lower-scoring skills and the interests they tapped. Hours are rough estimates; check each course page. Courses marked "on TXST's list" were listed on TXST's Coursera page; every other Coursera course was checked inside TXST's Coursera on Dec 30, 2026 and showed Enroll with no payment or trial.</p>
       </details>
     </div>
   </div>`;
@@ -1705,9 +1736,9 @@ function allPage(){
   const body = groups.map(g=>`<tr class="grp"><td colspan="${cols.length+2}">${esc(g.grp)}</td></tr>`
     + g.items.map(c=>`<tr>
         <td><div class="crow">
-          <a class="thumb" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${SKILL_COLOR[c.builds[0]][0]};--soft:${SKILL_COLOR[c.builds[0]][1]}">${pic(c.pic)}${c.earns?'<span class="tbadge">'+ic(c.earns==="badge"?"badge":"cert")+'</span>':""}</a>
+          <a class="thumb" data-c="${cid(c)}" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="--c:${SKILL_COLOR[c.builds[0]][0]};--soft:${SKILL_COLOR[c.builds[0]][1]}">${pic(c.pic)}${c.earns?'<span class="tbadge">'+ic(c.earns==="badge"?"badge":"cert")+'</span>':""}</a>
           <div class="ctext">
-            <a class="cname" href="${c.url}" target="_blank" rel="noopener">${esc(c.name)} ↗</a>
+            <a class="cname" data-c="${cid(c)}" href="${c.url}" target="_blank" rel="noopener">${esc(c.name)}</a>
             <span class="sub">${esc(c.by)} · ${ic("clock")} ${hrsText(c)}${c.who==="staff"?" · faculty & staff":c.who==="student"?" · students":""}${c.seen?" · ✓ TXST":""}</span>
             <span class="mskills">${c.builds.map((s,i)=>`<span class="${i?"":"main"}">${SKILLS[s].e} ${SKILLS[s].short}</span>`).join("")}</span>
           </div></div></td>
@@ -1754,13 +1785,18 @@ function allPage(){
   if(fc) fc.onclick = ()=>{ for(const k in F) F[k].clear(); openF=""; allPage(); };
   document.getElementById("tomatch").onclick = ()=>setPage("survey");
 }
+/* tapping a course opens its picture card (a new-tab click still goes straight to the course) */
+document.addEventListener("click", e=>{
+  const a = e.target.closest && e.target.closest("a[data-c]");
+  if(!a || e.ctrlKey || e.metaKey || e.shiftKey || !window.HTMLDialogElement) return;
+  e.preventDefault(); showCourse(+a.dataset.c);
+});
 /* count which courses people open (anonymous) */
 document.addEventListener("click", e=>{
-  const a = e.target.closest && e.target.closest("a.x-pick, a.pick, .grid a.cname, .grid a.thumb");
-  if(!a) return;
-  const name = (a.querySelector("h3")||a.querySelector(".ctext .cname")||a).textContent || "";
-  const row = a.closest("tr"), n2 = row && row.querySelector(".cname");
-  track("open/" + (n2 ? n2.textContent : name).replace("↗","").trim().slice(0,80));
+  const a = e.target.closest && e.target.closest("a.x-top1, a.x-go, a[data-c]");
+  if(!a || (a.dataset.c && e.defaultPrevented)) return;
+  const name = a.dataset.name || (a.dataset.c ? CATALOG[+a.dataset.c].name : (a.querySelector("h3")||a).textContent);
+  track("open/" + name.trim().slice(0,80));
 });
 /* tapping anywhere else closes an open dropdown */
 document.addEventListener("click", e=>{
