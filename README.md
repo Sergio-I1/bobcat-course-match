@@ -2,7 +2,7 @@
 
 A quick quiz that helps Texas State students find free Coursera courses that fit them.
 
-**Try it:** https://sergio-i1.github.io/bobcat-course-match/
+**Try it:** https://bobcat-course-match.pages.dev/
 
 ## What it does
 
